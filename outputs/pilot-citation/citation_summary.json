@@ -1,0 +1,13 @@
+{
+  "report_count": 32,
+  "invalid_reports": [],
+  "citations": 82,
+  "chunk_id_presence_rate": 1.0,
+  "verified_provenance_rate": 1.0,
+  "manually_reviewed": 22,
+  "support_counts": {
+    "supported": 22,
+    "unreviewed": 60
+  },
+  "support_rate_on_determinate": 1.0
+}

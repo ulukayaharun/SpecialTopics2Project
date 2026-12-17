@@ -1,0 +1,3 @@
+{
+  "notes": "Örneğin QLoRA, SQL ve Power BI’ı iki hedef ilanda eksik beceri saydı. Atıf yapılan parçalar bağlamdaydı, fakat başka ilanlara aitti. QLoRA’nın dört revizyonu ile base modelin üç geçerli raporundaki revizyonlar CV’de bulunmayan beceriler ekliyordu. İçerik desteği, hedef ilan ve CV olgularına birlikte bakılarak tek inceleme geçişinde değerlendirildi."
+}

@@ -1,0 +1,35 @@
+{
+  "test_example_ids": [
+    "pilot_hf_000011_02",
+    "pilot_hf_000099_02",
+    "pilot_hf_000079_05",
+    "pilot_hf_000017_04"
+  ],
+  "base": {
+    "report_count": 4,
+    "json_valid_reports": 3,
+    "schema_valid_reports": 3,
+    "citations": 9,
+    "verified_provenance_rate": 1,
+    "supported": 5,
+    "unsupported": 3,
+    "unclear": 1,
+    "guarded_valid": 4,
+    "guarded_fallback": 4,
+    "guarded_citations": 10
+  },
+  "qlora": {
+    "report_count": 4,
+    "json_valid_reports": 4,
+    "schema_valid_reports": 4,
+    "citations": 11,
+    "verified_provenance_rate": 1,
+    "supported": 5,
+    "unsupported": 6,
+    "unclear": 0,
+    "guarded_valid": 4,
+    "guarded_fallback": 4,
+    "guarded_citations": 10
+  },
+  "interpretation": "Açık şemayla QLoRA 4/4, base 3/4 geçerli rapor üretti. Her iki modelde kaynak kimlikleri doğrulandı. İçerik incelemesinde base için 5 destekli, 3 desteksiz ve 1 belirsiz citation, QLoRA için 5 destekli ve 6 desteksiz citation bulundu."
+}

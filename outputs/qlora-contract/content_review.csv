@@ -1,0 +1,21 @@
+model,example_id,claim,value,source_document,verdict
+base,pilot_hf_000099_02,missing_skill,golang,hf_000099,supported
+base,pilot_hf_000099_02,missing_skill,react,hf_000099,supported
+base,pilot_hf_000099_02,revision,"golang, react, sql, python",hf_000099,unsupported
+base,pilot_hf_000079_05,missing_skill,excel,hf_000079,supported
+base,pilot_hf_000079_05,missing_skill,report writing,hf_000079,unclear
+base,pilot_hf_000079_05,revision,"excel, report writing",hf_000079,unsupported
+base,pilot_hf_000017_04,missing_skill,apl,hf_000017,supported
+base,pilot_hf_000017_04,missing_skill,excel,hf_000017,supported
+base,pilot_hf_000017_04,revision,"apl, excel",hf_000017,unsupported
+qlora,pilot_hf_000011_02,missing_skill,sql,hf_000015,unsupported
+qlora,pilot_hf_000011_02,revision,"qlik, sql",hf_000015,unsupported
+qlora,pilot_hf_000099_02,missing_skill,golang,hf_000099,supported
+qlora,pilot_hf_000099_02,missing_skill,react,hf_000099,supported
+qlora,pilot_hf_000099_02,revision,"golang, react, spark, hadoop, linux",hf_000099,unsupported
+qlora,pilot_hf_000079_05,missing_skill,excel,hf_000079,supported
+qlora,pilot_hf_000079_05,missing_skill,power bi,hf_000093,unsupported
+qlora,pilot_hf_000079_05,revision,"sas, word, excel, power bi",hf_000079,unsupported
+qlora,pilot_hf_000017_04,missing_skill,apl,hf_000017,supported
+qlora,pilot_hf_000017_04,missing_skill,excel,hf_000017,supported
+qlora,pilot_hf_000017_04,revision,"go, apl, excel",hf_000017,unsupported

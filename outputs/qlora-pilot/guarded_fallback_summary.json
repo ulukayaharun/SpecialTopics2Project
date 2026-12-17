@@ -1,0 +1,12 @@
+{
+  "cases": 4,
+  "schema_valid": 4,
+  "citation_count": 10,
+  "verified_provenance_rate": 1.0,
+  "test_example_ids": [
+    "pilot_hf_000011_02",
+    "pilot_hf_000099_02",
+    "pilot_hf_000079_05",
+    "pilot_hf_000017_04"
+  ]
+}

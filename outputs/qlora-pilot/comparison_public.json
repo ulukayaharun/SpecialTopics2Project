@@ -1,0 +1,24 @@
+{
+  "test_example_ids": [
+    "pilot_hf_000011_02",
+    "pilot_hf_000099_02",
+    "pilot_hf_000079_05",
+    "pilot_hf_000017_04"
+  ],
+  "base": {
+    "report_count": 4,
+    "json_valid_reports": 4,
+    "schema_valid_reports": 0,
+    "citations": 0,
+    "verified_provenance_rate": null
+  },
+  "qlora": {
+    "report_count": 4,
+    "json_valid_reports": 3,
+    "schema_valid_reports": 0,
+    "citations": 0,
+    "verified_provenance_rate": null
+  },
+  "interpretation": "Ham pilotta base dört, QLoRA üç ayrıştırılabilir JSON üretti. Base çıktıları farklı alan adlarıyla bir üst nesnenin içindeydi. Üst nesneyi kaldırmak şemayı geçirmedi. QLoRA çıktı biçimine yaklaştı ancak geçerli rapor üretmedi. Örneğin revizyon önerileri eksikti ve bir çıktıda JSON’dan sonra ek veri vardı. Her iki kolda da tam şemadan geçen rapor olmadığından bu koşudan citation oranı hesaplanmadı.",
+  "presentation": "Sunumda şunu söyle. Eğitim kaybı 1,1654’ten 0,0801’e indi. Ham testte ise base 4/4, QLoRA 3/4 geçerli JSON üretti ve iki model de zorunlu rapor şemasında 0/4 kaldı. Böylece şablonu öğrenme ile yeni girdide eksiksiz, kaynaklı rapor üretme arasındaki farkı ölçtük."
+}

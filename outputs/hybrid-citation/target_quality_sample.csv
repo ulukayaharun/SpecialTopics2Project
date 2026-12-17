@@ -1,0 +1,13 @@
+example_id,split,skill_match,cv_fact_preservation,review_status
+pilot_hf_000089_08,train,pass,pass,reviewed
+pilot_hf_000030_08,train,pass,pass,reviewed
+pilot_hf_000092_08,train,pass,pass,reviewed
+pilot_hf_000032_08,train,pass,pass,reviewed
+pilot_hf_000053_08,train,pass,pass,reviewed
+pilot_hf_000060_08,train,pass,pass,reviewed
+pilot_hf_000085_08,train,pass,pass,reviewed
+pilot_hf_000093_08,train,pass,pass,reviewed
+pilot_hf_000090_04,val,pass,pass,reviewed
+pilot_hf_000035_04,val,pass,pass,reviewed
+pilot_hf_000079_04,test,pass,pass,reviewed
+pilot_hf_000011_04,test,pass,pass,reviewed

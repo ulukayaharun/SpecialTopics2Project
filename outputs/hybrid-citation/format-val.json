@@ -1,0 +1,200 @@
+{
+  "rows": 32,
+  "json_valid": 32,
+  "schema_valid": 32,
+  "accepted": 32,
+  "rows_by_id": [
+    {
+      "id": "pilot_hf_000090_01",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000090_02",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000090_03",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000090_04",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000090_05",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000090_06",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000090_07",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000090_08",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000094_01",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000094_02",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000094_03",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000094_04",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000094_05",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000094_06",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000094_07",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000094_08",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000035_01",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000035_02",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000035_03",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000035_04",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000035_05",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000035_06",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000035_07",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000035_08",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000041_01",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000041_02",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000041_03",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000041_04",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000041_05",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000041_06",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000041_07",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    },
+    {
+      "id": "pilot_hf_000041_08",
+      "json_valid": true,
+      "schema_valid": true,
+      "error_stage": null
+    }
+  ]
+}
