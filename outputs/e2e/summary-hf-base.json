@@ -1,0 +1,13 @@
+{
+  "generator": "hf-base",
+  "retrieval": "hybrid_rerank",
+  "runs": 5,
+  "success_rate": 1,
+  "avg_seconds": 196.05,
+  "avg_retries": 0.2,
+  "fallback_runs": 0,
+  "avg_citations_per_report": 7.2,
+  "generator_errors": 0,
+  "first_attempt_valid": 4,
+  "llm_report_runs": 5
+}

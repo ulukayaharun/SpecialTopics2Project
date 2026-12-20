@@ -3,8 +3,11 @@
   "retrieval": "hybrid_rerank",
   "runs": 15,
   "success_rate": 1,
-  "avg_seconds": 1.55,
+  "avg_seconds": 3.79,
   "avg_retries": 0,
   "fallback_runs": 0,
-  "avg_citations_per_report": 16.9
+  "avg_citations_per_report": 16.3,
+  "generator_errors": 0,
+  "first_attempt_valid": 15,
+  "llm_report_runs": 15
 }

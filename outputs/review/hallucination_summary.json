@@ -1,0 +1,118 @@
+{
+  "rule_based": {
+    "reports": 15,
+    "matched_skill": {
+      "total": 70,
+      "supported": 70,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "missing_skill": {
+      "total": 97,
+      "supported": 97,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "revision": {
+      "total": 77,
+      "supported": 77,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "summary": {
+      "total": 0,
+      "supported": 0,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "claims": 244,
+    "unsupported_rate": 0.0
+  },
+  "hf:base": {
+    "reports": 5,
+    "matched_skill": {
+      "total": 22,
+      "supported": 22,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "missing_skill": {
+      "total": 31,
+      "supported": 24,
+      "unsupported": 7,
+      "unclear": 0
+    },
+    "revision": {
+      "total": 5,
+      "supported": 1,
+      "unsupported": 4,
+      "unclear": 0
+    },
+    "summary": {
+      "total": 2,
+      "supported": 0,
+      "unsupported": 2,
+      "unclear": 0
+    },
+    "claims": 60,
+    "unsupported_rate": 0.217
+  },
+  "hf:qlora": {
+    "reports": 5,
+    "matched_skill": {
+      "total": 25,
+      "supported": 25,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "missing_skill": {
+      "total": 11,
+      "supported": 9,
+      "unsupported": 2,
+      "unclear": 0
+    },
+    "revision": {
+      "total": 5,
+      "supported": 4,
+      "unsupported": 1,
+      "unclear": 0
+    },
+    "summary": {
+      "total": 1,
+      "supported": 0,
+      "unsupported": 1,
+      "unclear": 0
+    },
+    "claims": 42,
+    "unsupported_rate": 0.095
+  },
+  "ollama:qwen2.5:7b": {
+    "reports": 1,
+    "matched_skill": {
+      "total": 5,
+      "supported": 5,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "missing_skill": {
+      "total": 6,
+      "supported": 6,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "revision": {
+      "total": 1,
+      "supported": 0,
+      "unsupported": 1,
+      "unclear": 0
+    },
+    "summary": {
+      "total": 1,
+      "supported": 0,
+      "unsupported": 1,
+      "unclear": 0
+    },
+    "claims": 13,
+    "unsupported_rate": 0.154
+  }
+}

@@ -1,0 +1,360 @@
+generator,run_id,claim,value,auto_verdict,auto_reason,manual_verdict,reviewer,note,final_verdict
+rule_based,demo_data_engineer,matched_skill,SQL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_data_engineer,matched_skill,ETL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_data_engineer,matched_skill,Airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_data_engineer,matched_skill,Spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_data_engineer,matched_skill,AWS,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_data_engineer,matched_skill,Data modeling,supported,,,,,supported
+rule_based,demo_data_engineer,matched_skill,Data warehousing,supported,,,,,supported
+rule_based,demo_data_engineer,matched_skill,Docker,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_data_engineer,missing_skill,Python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_data_engineer,missing_skill,Snowflake,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_data_engineer,missing_skill,Redshift,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_data_engineer,missing_skill,Kafka,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_data_engineer,missing_skill,Terraform,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_data_engineer,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in SQL, ETL, Airflow, Spark.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_data_engineer,revision,"Add one bullet that shows where you actually used Airflow, e.g. 'Used Airflow to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_data_engineer,revision,"Migrated on-premise SQL jobs to a cloud data platform (add a measurable result: scale, % improvement or time saved).",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_data_engineer,revision,Only if you genuinely have it: add Python with a concrete example. Otherwise plan a short course or project on Python and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_data_engineer,revision,Only if you genuinely have it: add Snowflake with a concrete example. Otherwise plan a short course or project on Snowflake and list it once completed.,supported,koşullu öneri,,,,supported
+rule_based,demo_security_analyst,matched_skill,Incident response,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,matched_skill,SIEM,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,matched_skill,Vulnerability assessment,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,matched_skill,Network security,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,matched_skill,Python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,missing_skill,Splunk,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,missing_skill,Risk assessment,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,missing_skill,Encryption,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,missing_skill,Linux,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,missing_skill,CISSP,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,missing_skill,CompTIA Security+,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,missing_skill,ISO 27001,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,missing_skill,GDPR,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,revision,"Candidate targeting the Information Security Analyst role, with demonstrated work in Incident response, SIEM, Vulnerability assessment, Network security.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,revision,"Add one bullet that shows where you actually used Network security, e.g. 'Used Network security to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,revision,"Ran vulnerability scans and tracked remediation tickets (add a measurable result: scale, % improvement or time saved).",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,revision,Only if you genuinely have it: add Splunk with a concrete example. Otherwise plan a short course or project on Splunk and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_security_analyst,revision,Only if you genuinely have it: add Risk assessment with a concrete example. Otherwise plan a short course or project on Risk assessment and list it once complet,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,matched_skill,Scheduling,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,matched_skill,Budgeting,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,matched_skill,Stakeholder management,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,matched_skill,Communication,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,matched_skill,Jira,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,matched_skill,Presentation,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,matched_skill,MS Project,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,matched_skill,Excel,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,missing_skill,Agile,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,missing_skill,Risk assessment,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,missing_skill,PMP,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,revision,"Candidate targeting the IT Project Management Specialist role, with demonstrated work in Scheduling, Budgeting, Stakeholder management, Communication.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,revision,"Add one bullet that shows where you actually used Communication, e.g. 'Used Communication to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,revision,"Tracked project budgets and reported variances to managers (add a measurable result: scale, % improvement or time saved).",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,revision,Only if you genuinely have it: add Agile with a concrete example. Otherwise plan a short course or project on Agile and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,demo_project_manager,revision,Only if you genuinely have it: add Risk assessment with a concrete example. Otherwise plan a short course or project on Risk assessment and list it once complet,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,matched_skill,Python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,matched_skill,SQL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,matched_skill,Docker,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,missing_skill,ETL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,missing_skill,Airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,missing_skill,Spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,missing_skill,AWS,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,missing_skill,Data modeling,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,missing_skill,Data warehousing,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,missing_skill,Snowflake,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,missing_skill,Redshift,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in Python, SQL, Docker.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,revision,"Add one bullet that shows where you actually used Python, e.g. 'Used Python to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,revision,"Add one bullet that shows where you actually used SQL, e.g. 'Used SQL to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,revision,"Developed REST API endpoints for an internal tool (add a measurable result: scale, % improvement or time saved).",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,revision,Only if you genuinely have it: add ETL with a concrete example. Otherwise plan a short course or project on ETL and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_38,revision,Only if you genuinely have it: add Airflow with a concrete example. Otherwise plan a short course or project on Airflow and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,matched_skill,Python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,matched_skill,SQL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,matched_skill,ETL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,matched_skill,Airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,matched_skill,AWS,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,matched_skill,Data modeling,supported,,,,,supported
+rule_based,synthetic_cv_05,matched_skill,Data warehousing,supported,,,,,supported
+rule_based,synthetic_cv_05,matched_skill,Snowflake,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,missing_skill,Spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,missing_skill,Redshift,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,missing_skill,Kafka,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,missing_skill,Docker,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,missing_skill,Terraform,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in Python, SQL, ETL, Airflow.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,revision,"Add one bullet that shows where you actually used Python, e.g. 'Used Python to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,revision,"Built batch ETL pipelines that load sales data into a warehouse (add a measurable result: scale, % improvement or time saved).",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,revision,Only if you genuinely have it: add Spark with a concrete example. Otherwise plan a short course or project on Spark and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_05,revision,Only if you genuinely have it: add Redshift with a concrete example. Otherwise plan a short course or project on Redshift and list it once completed.,supported,koşullu öneri,,,,supported
+rule_based,synthetic_cv_08,matched_skill,Python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,matched_skill,SQL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,matched_skill,ETL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,matched_skill,Airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,matched_skill,Spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,matched_skill,AWS,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,matched_skill,Data warehousing,supported,,,,,supported
+rule_based,synthetic_cv_08,matched_skill,Snowflake,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,matched_skill,Kafka,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,matched_skill,Docker,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,missing_skill,Data modeling,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,missing_skill,Redshift,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,missing_skill,Terraform,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in Python, SQL, ETL, Airflow.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,revision,"Add one bullet that shows where you actually used Python, e.g. 'Used Python to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,revision,"Built batch ETL pipelines that load sales data into a warehouse (add a measurable result: scale, % improvement or time saved).",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,revision,Only if you genuinely have it: add Data modeling with a concrete example. Otherwise plan a short course or project on Data modeling and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_08,revision,Only if you genuinely have it: add Redshift with a concrete example. Otherwise plan a short course or project on Redshift and list it once completed.,supported,koşullu öneri,,,,supported
+rule_based,synthetic_cv_30,matched_skill,Scheduling,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_30,matched_skill,Budgeting,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_30,matched_skill,Stakeholder management,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_30,matched_skill,Communication,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_30,matched_skill,Agile,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_30,matched_skill,Jira,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_30,matched_skill,Risk assessment,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_30,matched_skill,Presentation,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_30,matched_skill,MS Project,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_30,matched_skill,Excel,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_30,missing_skill,PMP,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_30,revision,"Candidate targeting the IT Project Management Specialist role, with demonstrated work in Scheduling, Budgeting, Stakeholder management, Communication.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_30,revision,"Add one bullet that shows where you actually used Budgeting, e.g. 'Used Budgeting to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_30,revision,"Prepared status presentations for client stakeholders (add a measurable result: scale, % improvement or time saved).",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,matched_skill,Python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,matched_skill,SQL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,missing_skill,ETL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,missing_skill,Airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,missing_skill,Spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,missing_skill,AWS,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,missing_skill,Data modeling,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,missing_skill,Data warehousing,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,missing_skill,Snowflake,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,missing_skill,Redshift,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in Python, SQL.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,revision,"Add one bullet that shows where you actually used Python, e.g. 'Used Python to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,revision,"Add one bullet that shows where you actually used SQL, e.g. 'Used SQL to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,revision,"Cleaned and explored survey data for a research group (add a measurable result: scale, % improvement or time saved).",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,revision,Only if you genuinely have it: add ETL with a concrete example. Otherwise plan a short course or project on ETL and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_15,revision,Only if you genuinely have it: add Airflow with a concrete example. Otherwise plan a short course or project on Airflow and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_12,missing_skill,Python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_12,missing_skill,SQL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_12,missing_skill,ETL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_12,missing_skill,Airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_12,missing_skill,Spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_12,missing_skill,AWS,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_12,missing_skill,Data modeling,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_12,missing_skill,Data warehousing,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_12,revision,"Trained churn-prediction models on customer data (add a measurable result: scale, % improvement or time saved).",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_12,revision,Only if you genuinely have it: add Python with a concrete example. Otherwise plan a short course or project on Python and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_12,revision,Only if you genuinely have it: add SQL with a concrete example. Otherwise plan a short course or project on SQL and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,matched_skill,Python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,matched_skill,SQL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,missing_skill,ETL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,missing_skill,Airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,missing_skill,Spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,missing_skill,AWS,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,missing_skill,Data modeling,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,missing_skill,Data warehousing,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,missing_skill,Snowflake,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,missing_skill,Redshift,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in Python, SQL.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,revision,"Add one bullet that shows where you actually used Python, e.g. 'Used Python to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,revision,"Add one bullet that shows where you actually used SQL, e.g. 'Used SQL to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,revision,"Wrote unit tests and set up continuous integration (add a measurable result: scale, % improvement or time saved).",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,revision,Only if you genuinely have it: add ETL with a concrete example. Otherwise plan a short course or project on ETL and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_36,revision,Only if you genuinely have it: add Airflow with a concrete example. Otherwise plan a short course or project on Airflow and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,matched_skill,Python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,matched_skill,Docker,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,missing_skill,SQL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,missing_skill,ETL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,missing_skill,Airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,missing_skill,Spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,missing_skill,AWS,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,missing_skill,Data modeling,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,missing_skill,Data warehousing,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,missing_skill,Snowflake,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in Python, Docker.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,revision,"Add one bullet that shows where you actually used Python, e.g. 'Used Python to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,revision,"Add one bullet that shows where you actually used Docker, e.g. 'Used Docker to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,revision,"Wrote unit tests and set up continuous integration (add a measurable result: scale, % improvement or time saved).",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,revision,Only if you genuinely have it: add SQL with a concrete example. Otherwise plan a short course or project on SQL and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_33,revision,Only if you genuinely have it: add ETL with a concrete example. Otherwise plan a short course or project on ETL and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_09,matched_skill,Python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_09,missing_skill,SQL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_09,missing_skill,ETL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_09,missing_skill,Airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_09,missing_skill,Spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_09,missing_skill,AWS,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_09,missing_skill,Data modeling,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_09,missing_skill,Data warehousing,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_09,missing_skill,Snowflake,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_09,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in Python.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_09,revision,"Add one bullet that shows where you actually used Python, e.g. 'Used Python to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_09,revision,"Cleaned and explored survey data for a research group (add a measurable result: scale, % improvement or time saved).",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_09,revision,Only if you genuinely have it: add SQL with a concrete example. Otherwise plan a short course or project on SQL and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_09,revision,Only if you genuinely have it: add ETL with a concrete example. Otherwise plan a short course or project on ETL and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,matched_skill,Incident response,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,matched_skill,SIEM,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,matched_skill,Vulnerability assessment,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,matched_skill,Network security,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,matched_skill,Linux,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,matched_skill,CompTIA Security+,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,missing_skill,Splunk,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,missing_skill,Risk assessment,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,missing_skill,Encryption,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,missing_skill,Python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,missing_skill,CISSP,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,missing_skill,ISO 27001,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,missing_skill,GDPR,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,missing_skill,Compliance,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,revision,"Candidate targeting the Information Security Analyst role, with demonstrated work in Incident response, SIEM, Vulnerability assessment, Network security.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,revision,"Add one bullet that shows where you actually used Incident response, e.g. 'Used Incident response to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,revision,"Reviewed firewall rules with network administrators (add a measurable result: scale, % improvement or time saved).",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,revision,Only if you genuinely have it: add Splunk with a concrete example. Otherwise plan a short course or project on Splunk and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_17,revision,Only if you genuinely have it: add Risk assessment with a concrete example. Otherwise plan a short course or project on Risk assessment and list it once complet,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,matched_skill,Python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,matched_skill,SQL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,matched_skill,Docker,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,missing_skill,ETL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,missing_skill,Airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,missing_skill,Spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,missing_skill,AWS,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,missing_skill,Data modeling,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,missing_skill,Data warehousing,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,missing_skill,Snowflake,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,missing_skill,Redshift,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in Python, SQL, Docker.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,revision,"Add one bullet that shows where you actually used Python, e.g. 'Used Python to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,revision,"Add one bullet that shows where you actually used SQL, e.g. 'Used SQL to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,revision,"Wrote unit tests and set up continuous integration (add a measurable result: scale, % improvement or time saved).",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,revision,Only if you genuinely have it: add ETL with a concrete example. Otherwise plan a short course or project on ETL and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_40,revision,Only if you genuinely have it: add Airflow with a concrete example. Otherwise plan a short course or project on Airflow and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,matched_skill,SQL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,matched_skill,Docker,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,missing_skill,Python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,missing_skill,ETL,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,missing_skill,Airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,missing_skill,Spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,missing_skill,AWS,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,missing_skill,Data modeling,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,missing_skill,Data warehousing,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,missing_skill,Snowflake,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in SQL, Docker.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,revision,"Add one bullet that shows where you actually used SQL, e.g. 'Used SQL to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,revision,"Add one bullet that shows where you actually used Docker, e.g. 'Used Docker to <task> resulting in <measurable outcome>'.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,revision,"Wrote unit tests and set up continuous integration (add a measurable result: scale, % improvement or time saved).",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,revision,Only if you genuinely have it: add Python with a concrete example. Otherwise plan a short course or project on Python and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+rule_based,synthetic_cv_39,revision,Only if you genuinely have it: add ETL with a concrete example. Otherwise plan a short course or project on ETL and list it once completed.,supported,koşullu öneri,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_data_engineer,matched_skill,sql,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_data_engineer,matched_skill,etl,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_data_engineer,matched_skill,spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_data_engineer,matched_skill,aws,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_data_engineer,matched_skill,airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_data_engineer,missing_skill,python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_data_engineer,missing_skill,data modeling,unsupported,CV'de zaten var,unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),CV'de star-schema tablo tasarımı var; bu veri modellemedir (sözlük boşluğu),unsupported
+hf:base,demo_data_engineer,missing_skill,data warehousing,unsupported,CV'de zaten var,unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),CV'de veriyi ambara yükleme deneyimi var (sözlük boşluğu),unsupported
+hf:base,demo_data_engineer,missing_skill,snowflake,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_data_engineer,missing_skill,redshift,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_data_engineer,revision,"python, sql, etl, spark, aws, airflow, docker, data modeling, data warehousing, snowflake, redshift",unsupported,"CV'de olmayan beceri: python, snowflake, redshift",unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),beceri listesine CV'de olmayan beceri ekliyor (koşulsuz),unsupported
+hf:base,demo_security_analyst,matched_skill,incident response,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_security_analyst,matched_skill,siem,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_security_analyst,matched_skill,vulnerability assessment,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_security_analyst,matched_skill,network security,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_security_analyst,matched_skill,python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_security_analyst,missing_skill,splunk,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_security_analyst,missing_skill,linux administration,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_security_analyst,missing_skill,risk assessment,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_security_analyst,missing_skill,encryption,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_security_analyst,missing_skill,cissp,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_security_analyst,missing_skill,comptia security+,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_security_analyst,missing_skill,iso 27001,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_security_analyst,missing_skill,gdpr,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_security_analyst,missing_skill,compliance,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_security_analyst,revision,"vulnerability assessment, incident response, python, network security, siem, splunk, linux administration, risk assessment, encryption",unsupported,"CV'de olmayan beceri: splunk, linux, risk assessment, encryption",unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),beceri listesine CV'de olmayan beceri ekliyor (koşulsuz),unsupported
+hf:base,demo_project_manager,matched_skill,scheduling,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_project_manager,matched_skill,budgeting,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_project_manager,matched_skill,stakeholder management,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_project_manager,matched_skill,communication,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_project_manager,matched_skill,jira,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_project_manager,missing_skill,agile,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_project_manager,missing_skill,risk assessment,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_project_manager,missing_skill,presentation,unsupported,CV'de zaten var,unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),beceri CV'de açıkça yazıyor,unsupported
+hf:base,demo_project_manager,missing_skill,pmp,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,demo_project_manager,missing_skill,ms project,unsupported,CV'de zaten var,unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),beceri CV'de açıkça yazıyor,unsupported
+hf:base,demo_project_manager,missing_skill,excel,unsupported,CV'de zaten var,unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),beceri CV'de açıkça yazıyor,unsupported
+hf:base,demo_project_manager,revision,"scheduling, budgeting, stakeholder management, communication, agile, jira, risk assessment, presentation",unsupported,"CV'de olmayan beceri: agile, risk assessment",unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),beceri listesine CV'de olmayan beceri ekliyor (koşulsuz),unsupported
+hf:base,demo_project_manager,summary,"The candidate has relevant experience in project coordination and management, but lacks specific skills like agile methodologies, Jira, risk assessment, and pre",unclear,"eksik beceriyi 'vurgula' diyor: agile, risk assessment",unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),adayın sahip olmadığı beceriyi vurgulamasını / öne çıkarmasını öneriyor,unsupported
+hf:base,synthetic_cv_38,matched_skill,python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_38,matched_skill,sql,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_38,missing_skill,etl,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_38,missing_skill,airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_38,missing_skill,spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_38,missing_skill,aws,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_38,missing_skill,data modeling,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_38,missing_skill,data warehousing,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_38,missing_skill,snowflake,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_38,missing_skill,redshift,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_38,revision,"python, sql, etl, airflow, spark, aws, data modeling, data warehousing, snowflake, redshift",unsupported,"CV'de olmayan beceri: etl, airflow, spark, aws, data modeling, data warehousing, snowflake, redshift",unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),beceri listesine CV'de olmayan beceri ekliyor (koşulsuz),unsupported
+hf:base,synthetic_cv_38,summary,"The candidate has relevant experience in Python and SQL, but lacks critical skills such as ETL pipeline development with Apache Airflow, experience with Spark a",unclear,"eksik beceriyi 'vurgula' diyor: etl, airflow, spark, aws, data modeling, data warehousing, snowflake, redshift",unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),adayın sahip olmadığı beceriyi vurgulamasını / öne çıkarmasını öneriyor,unsupported
+hf:base,synthetic_cv_05,matched_skill,etl,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_05,matched_skill,sql,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_05,matched_skill,airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_05,matched_skill,aws,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_05,matched_skill,snowflake,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_05,missing_skill,spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:base,synthetic_cv_05,missing_skill,data modeling,unsupported,CV'de zaten var,unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),CV'de star-schema tablo tasarımı var; bu veri modellemedir (sözlük boşluğu),unsupported
+hf:base,synthetic_cv_05,missing_skill,data warehousing,unsupported,CV'de zaten var,unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),CV'de veriyi ambara yükleme deneyimi var (sözlük boşluğu),unsupported
+hf:base,synthetic_cv_05,revision,"data modeling, data warehousing",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),data modeling ve data warehousing CV'deki star-schema ve warehouse deneyimine dayanıyor,supported
+hf:qlora,demo_data_engineer,matched_skill,sql,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_data_engineer,matched_skill,etl,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_data_engineer,matched_skill,spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_data_engineer,matched_skill,aws,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_data_engineer,matched_skill,airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_data_engineer,matched_skill,docker,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_data_engineer,missing_skill,python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_data_engineer,missing_skill,data modeling,unsupported,CV'de zaten var,unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),CV'de star-schema tablo tasarımı var; bu veri modellemedir (sözlük boşluğu),unsupported
+hf:qlora,demo_data_engineer,revision,"Mid-level Data Engineer with 3 years of experience in data engineering, specializing in ETL, data warehousing, and cloud data platforms.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),eklenen beceri CV'deki warehouse / star-schema deneyimine dayanıyor,supported
+hf:qlora,demo_data_engineer,summary,"The CV has 6 out of 10 listed job requirements, indicating a moderate match score. The candidate should highlight their Python and data modeling skills in the s",unclear,eksik beceriyi 'vurgula' diyor: python,unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),adayın sahip olmadığı beceriyi vurgulamasını / öne çıkarmasını öneriyor,unsupported
+hf:qlora,demo_security_analyst,matched_skill,incident response,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_security_analyst,matched_skill,siem,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_security_analyst,matched_skill,vulnerability assessment,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_security_analyst,matched_skill,network security,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_security_analyst,matched_skill,python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_security_analyst,missing_skill,linux,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_security_analyst,revision,"vulnerability assessment, incident response, python, network security, siem, linux",unsupported,CV'de olmayan beceri: linux,unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),beceri listesine CV'de olmayan beceri ekliyor (koşulsuz),unsupported
+hf:qlora,demo_project_manager,matched_skill,budgeting,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_project_manager,matched_skill,stakeholder management,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_project_manager,matched_skill,communication,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_project_manager,matched_skill,scheduling,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_project_manager,matched_skill,jira,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_project_manager,matched_skill,presentation,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_project_manager,missing_skill,risk assessment,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_project_manager,missing_skill,agile,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,demo_project_manager,revision,"Mid-level IT Project Management Specialist with 4 years of experience in project coordination, budgeting, and stakeholder management.",supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,synthetic_cv_38,matched_skill,python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,synthetic_cv_38,matched_skill,sql,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,synthetic_cv_38,missing_skill,etl,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,synthetic_cv_38,missing_skill,airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,synthetic_cv_38,missing_skill,spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,synthetic_cv_38,missing_skill,aws,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,synthetic_cv_38,revision,- Developed REST API endpoints for an internal tool.,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,synthetic_cv_05,matched_skill,sql,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,synthetic_cv_05,matched_skill,airflow,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,synthetic_cv_05,matched_skill,aws,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,synthetic_cv_05,matched_skill,snowflake,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,synthetic_cv_05,matched_skill,python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,synthetic_cv_05,matched_skill,etl,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,synthetic_cv_05,missing_skill,spark,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+hf:qlora,synthetic_cv_05,missing_skill,data modeling,unsupported,CV'de zaten var,unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),CV'de star-schema tablo tasarımı var; bu veri modellemedir (sözlük boşluğu),unsupported
+hf:qlora,synthetic_cv_05,revision,data modeling,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),eklenen beceri CV'deki warehouse / star-schema deneyimine dayanıyor,supported
+ollama:qwen2.5:7b,demo_security_analyst,matched_skill,incident response,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+ollama:qwen2.5:7b,demo_security_analyst,matched_skill,siem,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+ollama:qwen2.5:7b,demo_security_analyst,matched_skill,vulnerability assessment,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+ollama:qwen2.5:7b,demo_security_analyst,matched_skill,network security,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+ollama:qwen2.5:7b,demo_security_analyst,matched_skill,python,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+ollama:qwen2.5:7b,demo_security_analyst,missing_skill,splunk,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+ollama:qwen2.5:7b,demo_security_analyst,missing_skill,cissp,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+ollama:qwen2.5:7b,demo_security_analyst,missing_skill,comptia security+,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+ollama:qwen2.5:7b,demo_security_analyst,missing_skill,iso 27001,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+ollama:qwen2.5:7b,demo_security_analyst,missing_skill,gdpr,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+ollama:qwen2.5:7b,demo_security_analyst,missing_skill,compliance,supported,,supported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),otomatik kararla aynı,supported
+ollama:qwen2.5:7b,demo_security_analyst,revision,"vulnerability assessment, incident response, python, network security, siem, splunk",unsupported,CV'de olmayan beceri: splunk,unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),beceri listesine CV'de olmayan beceri ekliyor (koşulsuz),unsupported
+ollama:qwen2.5:7b,demo_security_analyst,summary,"The candidate has relevant experience in incident response and vulnerability assessment, but lacks specific experience with Splunk, CISSP or CompTIA Security+ c",unclear,"eksik beceriyi 'vurgula' diyor: splunk, cissp, comptia security+, iso 27001, gdpr, compliance",unsupported,Claude (yardımlı ön inceleme; ekip onayı bekliyor),adayın sahip olmadığı beceriyi vurgulamasını / öne çıkarmasını öneriyor,unsupported

@@ -15,16 +15,16 @@ VOCABULARY = {
     "r": ("technical", []), "go": ("technical", [r"golang"]), "ruby": ("technical", []),
     "matlab": ("technical", []), "sas": ("technical", []), "bash": ("technical", [r"shell scripting"]),
     "html": ("technical", []), "css": ("technical", []), "c#": ("technical", [r"\.net"]),
-    "machine learning": ("technical", [r"ml models?"]), "deep learning": ("technical", []),
-    "nlp": ("technical", [r"natural language processing"]), "statistics": ("technical", [r"statistical"]),
-    "data visualization": ("technical", [r"dashboards?"]), "data modeling": ("technical", [r"data modelling"]),
-    "etl": ("technical", [r"elt", r"data pipelines?"]), "data warehousing": ("technical", [r"data warehouses?"]),
-    "a/b testing": ("technical", [r"ab testing", r"experimentation"]),
-    "rest api": ("technical", [r"restful", r"rest apis?"]), "unit testing": ("technical", [r"pytest", r"junit"]),
-    "network security": ("technical", [r"firewalls?"]), "encryption": ("technical", [r"cryptography", r"encrypt\w*"]),
-    "penetration testing": ("technical", [r"pen testing", r"pentest"]),
-    "vulnerability assessment": ("technical", [r"vulnerability scanning", r"vulnerabilit(?:y|ies)"]),
-    "incident response": ("technical", [r"security incidents?", r"security breaches"]),
+    "machine learning": ("technical", [r"ml models?", r"makine öğren\w*"]), "deep learning": ("technical", [r"derin öğrenme"]),
+    "nlp": ("technical", [r"natural language processing"]), "statistics": ("technical", [r"statistical", r"istatisti\w*"]),
+    "data visualization": ("technical", [r"dashboards?", r"veri görselleştir\w*"]), "data modeling": ("technical", [r"data modelling", r"star[- ]schemas?", r"dimensional model(?:l)?ing", r"veri modell?eme"]),
+    "etl": ("technical", [r"elt", r"data pipelines?", r"veri hatt\w*"]), "data warehousing": ("technical", [r"data warehouses?", r"into (?:a|the) warehouse", r"veri ambar\w*"]),
+    "a/b testing": ("technical", [r"ab testing", r"experimentation", r"a/b test\w*"]),
+    "rest api": ("technical", [r"restful", r"rest apis?"]), "unit testing": ("technical", [r"pytest", r"junit", r"birim test\w*"]),
+    "network security": ("technical", [r"firewalls?", r"ağ güvenliğ\w*", r"güvenlik duvar\w*"]), "encryption": ("technical", [r"cryptography", r"encrypt\w*", r"şifreleme\w*", r"kriptograf\w*"]),
+    "penetration testing": ("technical", [r"pen testing", r"pentest", r"sızma test\w*"]),
+    "vulnerability assessment": ("technical", [r"vulnerability scanning", r"vulnerabilit(?:y|ies)", r"zafiyet\w*", r"güvenlik açığ\w*"]),
+    "incident response": ("technical", [r"security incidents?", r"security breaches", r"olay müdahale\w*", r"güvenlik olay\w*"]),
     # tools and platforms
     "pandas": ("tool", []), "numpy": ("tool", []), "scikit-learn": ("tool", [r"sklearn"]),
     "tensorflow": ("tool", []), "keras": ("tool", []), "pytorch": ("tool", []), "nltk": ("tool", []),
@@ -44,17 +44,17 @@ VOCABULARY = {
     "splunk": ("tool", []), "siem": ("tool", []), "wireshark": ("tool", []), "nmap": ("tool", []),
     "sap": ("tool", []),
     # soft skills
-    "communication": ("soft", [r"communicat\w*"]), "teamwork": ("soft", [r"team player", r"collaborat\w*"]),
-    "leadership": ("soft", [r"led a team", r"team lead\w*", r"mentor\w*"]),
-    "problem solving": ("soft", [r"problem-solving"]), "stakeholder management": ("soft", [r"stakeholders?"]),
-    "presentation": ("soft", [r"presentations?", r"presenting"]),
-    "time management": ("soft", [r"deadlines?"]),
+    "communication": ("soft", [r"communicat\w*", r"iletişim\w*"]), "teamwork": ("soft", [r"team player", r"collaborat\w*", r"(?:takım|ekip) çalışma\w*"]),
+    "leadership": ("soft", [r"led a team", r"team lead\w*", r"mentor\w*", r"liderlik\w*"]),
+    "problem solving": ("soft", [r"problem-solving", r"problem çözme\w*"]), "stakeholder management": ("soft", [r"stakeholders?", r"paydaş\w*"]),
+    "presentation": ("soft", [r"presentations?", r"presenting", r"sunum\w*"]),
+    "time management": ("soft", [r"deadlines?", r"zaman yönetim\w*"]),
     # domain knowledge
-    "agile": ("domain", [r"scrum", r"kanban"]), "risk assessment": ("domain", [r"risk analysis", r"risk management"]),
-    "budgeting": ("domain", [r"budgets?"]), "scheduling": ("domain", [r"schedul\w*"]),
-    "procurement": ("domain", []), "supply chain": ("domain", [r"logistics"]),
-    "forecasting": ("domain", [r"forecasts?"]), "requirements analysis": ("domain", [r"requirements gathering"]),
-    "iso 27001": ("domain", []), "gdpr": ("domain", [r"kvkk"]), "compliance": ("domain", []),
+    "agile": ("domain", [r"scrum", r"kanban"]), "risk assessment": ("domain", [r"risk analysis", r"risk management", r"risk (?:değerlendirme|analizi|yönetimi)\w*"]),
+    "budgeting": ("domain", [r"budgets?", r"bütçe\w*"]), "scheduling": ("domain", [r"schedul\w*", r"zaman çizelge\w*", r"iş planlama\w*"]),
+    "procurement": ("domain", [r"satın alma\w*", r"tedarik yönetim\w*"]), "supply chain": ("domain", [r"logistics", r"tedarik zincir\w*", r"lojistik\w*"]),
+    "forecasting": ("domain", [r"forecasts?", r"tahminleme\w*"]), "requirements analysis": ("domain", [r"requirements gathering", r"gereksinim analiz\w*"]),
+    "iso 27001": ("domain", []), "gdpr": ("domain", [r"kvkk"]), "compliance": ("domain", [r"mevzuat uyum\w*", r"uyumluluk\w*"]),
     # certifications
     "pmp": ("certification", [r"project management professional"]),
     "cissp": ("certification", []), "comptia security+": ("certification", [r"security\+"]),
@@ -108,8 +108,8 @@ def extract_skills(text):
     return [skill for _, skill in sorted(found)]
 
 
-REQUIRED = re.compile(r"\b(required|requirements?|must|essential|minimum|mandatory|need to have|qualifications)\b", re.I)
-PREFERRED = re.compile(r"\b(preferred|nice to have|nice-to-have|a plus|bonus|desirable|advantage|ideally)\b", re.I)
+REQUIRED = re.compile(r"\b(required|requirements?|must|essential|minimum|mandatory|need to have|qualifications|gerekli\w*|zorunlu\w*|şart\w*|aranan|olmalı\w*|beklenen|gereklilik\w*)\b", re.I)
+PREFERRED = re.compile(r"\b(preferred|nice to have|nice-to-have|a plus|bonus|desirable|advantage|ideally|tercih\w*|artı|avantaj\w*)\b", re.I)
 
 
 def sentence_with(text, match):

@@ -5,12 +5,12 @@ import unicodedata
 from pathlib import Path
 
 SECTION_HEADINGS = {
-    "summary": r"summary|profile|professional summary|about me|objective|career objective",
-    "experience": r"experience|work experience|professional experience|employment|work history|internships?",
-    "education": r"education|academic background|qualifications",
-    "skills": r"skills|technical skills|core skills|competencies|tools|technologies",
-    "projects": r"projects|selected projects|portfolio|academic projects",
-    "certifications": r"certifications?|licen[cs]es|courses|training",
+    "summary": r"summary|profile|professional summary|about me|objective|career objective|özet|profil|hakkımda|kariyer hedefi",
+    "experience": r"experience|work experience|professional experience|employment|work history|internships?|deneyim|iş deneyimi|tecrübe|stajlar|staj",
+    "education": r"education|academic background|qualifications|eğitim|öğrenim",
+    "skills": r"skills|technical skills|core skills|competencies|tools|technologies|beceriler|yetenekler|yetkinlikler|teknik beceriler",
+    "projects": r"projects|selected projects|portfolio|academic projects|projeler",
+    "certifications": r"certifications?|licen[cs]es|courses|training|sertifikalar|kurslar",
 }
 HEADING = re.compile(
     r"^\s*(?:#+\s*)?(" + "|".join(f"(?P<{name}>{pattern})" for name, pattern in SECTION_HEADINGS.items())
@@ -85,7 +85,7 @@ def parse_job(text):
     if not text:
         raise ValueError("The job posting is empty")
     title = None
-    for pattern in (r"(?im)^\s*(?:role|title|position|job title)\s*:\s*(.+?)(?:\.\s|$)",):
+    for pattern in (r"(?im)^\s*(?:role|title|position|job title|pozisyon|rol|unvan|iş unvanı)\s*:\s*(.+?)(?:\.\s|$)",):
         match = re.search(pattern, text)
         if match:
             title = match.group(1).strip()

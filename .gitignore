@@ -5,3 +5,4 @@ __pycache__/
 outputs/adapter/
 outputs/checkpoints/
 outputs/e2e/runs-*.jsonl
+*.zip

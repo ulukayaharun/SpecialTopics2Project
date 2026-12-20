@@ -1,0 +1,10 @@
+{
+  "generator": "ollama:qwen2.5:7b",
+  "hardware": "CPU (GPU yok)",
+  "runs": 1,
+  "success_rate": 1,
+  "avg_seconds": 1467.4,
+  "avg_retries": 1,
+  "fallback_runs": 0,
+  "note": "demo_security_analyst; tek koşu"
+}

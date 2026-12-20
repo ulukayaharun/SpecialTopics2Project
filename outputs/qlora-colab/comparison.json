@@ -1,0 +1,67 @@
+{
+  "validation": {
+    "eval_loss": 0.07026763260364532,
+    "eval_runtime": 27.2804,
+    "eval_samples_per_second": 0.147,
+    "eval_steps_per_second": 0.147,
+    "epoch": 1.0
+  },
+  "test_example_ids": [
+    "pilot_hf_000011_02",
+    "pilot_hf_000079_03",
+    "pilot_hf_000099_07",
+    "pilot_hf_000017_08"
+  ],
+  "base": {
+    "report_count": 4,
+    "invalid_reports": [
+      {
+        "id": "pilot_hf_000011_02",
+        "error": "6 validation errors for JobwiseReport\njob_title\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=27'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmatch_score\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=27'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmatched_skills\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=27'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmissing_skills\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=27'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nrevision_suggestions\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=27'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\noverall_summary\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=27'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      },
+      {
+        "id": "pilot_hf_000079_03",
+        "error": "6 validation errors for JobwiseReport\njob_title\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=79'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmatch_score\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=79'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmatched_skills\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=79'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmissing_skills\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=79'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nrevision_suggestions\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=79'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\noverall_summary\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=79'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      },
+      {
+        "id": "pilot_hf_000099_07",
+        "error": "Unterminated string starting at: line 59 column 19 (char 1942)"
+      },
+      {
+        "id": "pilot_hf_000017_08",
+        "error": "6 validation errors for JobwiseReport\njob_title\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=17'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmatch_score\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=17'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmatched_skills\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=17'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nmissing_skills\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=17'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nrevision_suggestions\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=17'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\noverall_summary\n  Field required [type=missing, input_value={'JobwiseReport': {'Match...efault/train?row=17'}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      }
+    ],
+    "citations": 0,
+    "chunk_id_presence_rate": null,
+    "verified_provenance_rate": null,
+    "manually_reviewed": 0,
+    "support_counts": {},
+    "support_rate_on_determinate": null,
+    "schema_valid_reports": 0,
+    "json_valid_reports": 3
+  },
+  "qlora": {
+    "report_count": 4,
+    "invalid_reports": [
+      {
+        "id": "pilot_hf_000079_03",
+        "error": "1 validation error for JobwiseReport\nrevision_suggestions\n  Field required [type=missing, input_value={'job_title': 'Data Analy...'schema_version': '1.0'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      },
+      {
+        "id": "pilot_hf_000099_07",
+        "error": "1 validation error for JobwiseReport\nrevision_suggestions\n  Field required [type=missing, input_value={'job_title': 'Senior/Sta...: 50, 'total_skills': 7}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      }
+    ],
+    "citations": 5,
+    "chunk_id_presence_rate": 1.0,
+    "verified_provenance_rate": 1.0,
+    "manually_reviewed": 0,
+    "support_counts": {
+      "unreviewed": 5
+    },
+    "support_rate_on_determinate": null,
+    "schema_valid_reports": 2,
+    "json_valid_reports": 4
+  }
+}
