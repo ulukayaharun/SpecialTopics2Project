@@ -29,7 +29,9 @@ def compact_messages(row):
 
 
 def prompt_ids(tokenizer, messages):
-    return tokenizer.apply_chat_template(messages[:2], tokenize=True, add_generation_prompt=True)
+    # Render to text first: newer transformers return a BatchEncoding from tokenize=True.
+    text = tokenizer.apply_chat_template(messages[:2], tokenize=False, add_generation_prompt=True)
+    return tokenizer.encode(text, add_special_tokens=False)
 
 
 def encode(tokenizer, row):
