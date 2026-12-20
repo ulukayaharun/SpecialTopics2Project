@@ -1,0 +1,18 @@
+Synthetic Candidate 03
+Summary
+Mid-level Data Engineer with 3 year(s) of experience in data engineering.
+
+Experience
+Data Engineer - a mid-size retailer (3 years)
+- Built batch ETL pipelines that load sales data into a warehouse.
+- Maintained Airflow DAGs for nightly reporting jobs.
+- Designed star-schema tables for analytics teams, reducing manual work by 16%.
+
+Projects
+- Portfolio project: migrated on-premise SQL jobs to a cloud data platform using kafka.
+
+Education
+BSc in Mathematics
+
+Skills
+kafka, sql, etl, snowflake, python, git, docker

@@ -1,4 +1,91 @@
-# Jobwise veri ve retrieval
+# Jobwise
+
+**CV – İş İlanı Uyum Analizi ve Kaynak Gösterimli CV Revizyon Asistanı.** Jobwise, sentetik/anonim bir CV'yi hedef iş ilanı ve O*NET meslek rehberleriyle karşılaştırır, eksik becerileri bulur ve her öneriyi retrieval çıktısındaki bir `chunk_id` ile kaynaklandırır.
+
+| Ekip üyesi | Rol | Ana çıktılar |
+| --- | --- | --- |
+| Harun Ulukaya | Kişi 1: Veri ve Retrieval | `retrieval/`, altın set, ablation, context'li eğitim verisi, citation ölçümü |
+| Hüsna Öçmaz | Kişi 2: Model ve Fine-tuning | `training/` QLoRA pilotu, base vs QLoRA karşılaştırması |
+| Muhammet Emin Saçıntı | Kişi 3: Orkestrasyon ve Uygulama | `app/` LangGraph akışı, parser, arayüz, sentetik CV'ler, ölçüm scriptleri, `tests/` |
+
+## Mimari
+
+```
+CV (PDF/DOCX/TXT) + İş ilanı
+   └─ parse ─> beceri_cikarimi ─> retrieval ─> gap_analizi ─> revizyon_onerisi ─> sema_dogrulama ─┐
+                                  (BM25 + FAISS → RRF → BGE)                       ▲   (hata)        │
+                                                                                   └── repair (≤2) ◄─┤
+                                                                         kural tabanlı fallback ◄────┘
+   └─> Pydantic JobwiseReport (JSON, citation'lı) ─> Streamlit arayüzü
+```
+
+- `app/graph.py` LangGraph `StateGraph`'ı kurar; `langgraph` yoksa aynı kontrol akışını sıralı çalıştırır.
+- `sema_dogrulama` düğümü hem Pydantic şemasını hem de kaynakları denetler: her citation'ın `chunk_id`'si modele verilen bağlamda olmalı, `source` eşleşmeli, alıntı parçada birebir geçmeli; `matched_skills` CV'de yazmalı (plan 5.4).
+- Hata varsa hata listesiyle model en fazla 2 kez yeniden çağrılır, sonra kural tabanlı yedek rapor üretilir. Böylece demo her zaman geçerli, kaynaklı bir rapor gösterir.
+- Kullanıcının yapıştırdığı ilan, bağlama `user_posting` kimlikli ek bir parça olarak girer; ilana dair iddialar ilanın kendisine atıf yapabilir.
+
+## Kurulum
+
+Python 3.12 önerilir.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+İlk hibrit retrieval çağrısı iki ONNX modelini (multilingual-e5-small, bge-reranker-base) Hugging Face'ten indirip `.jobwise-cache/` altına koyar.
+
+## Uygulamayı çalıştırma
+
+```powershell
+.\.venv\Scripts\python -m streamlit run app/ui.py
+```
+
+Kenar çubuğundan bir demo senaryosu seç (Veri Mühendisi, Bilgi Güvenliği Analisti, BT Proje Yönetimi) veya kendi CV'ni (PDF/DOCX/TXT) yükleyip ilanı yapıştır. Sekmeler: beceri analizi, revizyon önerileri, kaynak tablosu, JSON indirme, akış izi (düğüm süreleri ve retry sayısı).
+
+Terminalden:
+
+```powershell
+.\.venv\Scripts\python -m app.graph data/demo/data_engineer/cv.docx data/demo/data_engineer/job.txt
+```
+
+### Rapor üreticisi seçenekleri
+
+| `--generator` | Açıklama |
+| --- | --- |
+| `rule` (varsayılan) | Çevrimdışı, deterministik ve kaynaklı rapor; LLM yedeği olarak da kullanılır. |
+| `ollama:qwen2.5:7b` | Yerel Ollama sunucusu (`ollama pull qwen2.5:7b`). QLoRA adapter GGUF'a çevrilirse aynı yol kullanılır. |
+| `hf-qlora` / `hf-base` | Qwen2.5-7B-Instruct 4-bit + `outputs/adapter` QLoRA adapter'ı (GPU, transformers/peft/bitsandbytes). |
+
+## Testler ve ölçümler
+
+```powershell
+.\.venv\Scripts\python -m pytest tests -q                 # 10 test: parser, beceri, citation, repair/fallback döngüsü
+.\.venv\Scripts\python -m app.gen_synthetic_cvs            # 40 sentetik CV + 3 demo senaryosu
+.\.venv\Scripts\python -m app.eval_e2e                     # uçtan uca başarı oranı, ortalama süre, retry sayısı
+.\.venv\Scripts\python -m app.eval_json base=base.jsonl qlora=qlora.jsonl   # JSON/şema/citation (aynı script)
+.\.venv\Scripts\python -m app.filter_dataset data/hybrid/pilot/train.jsonl temiz.jsonl  # model_validate filtresi
+```
+
+Son uçtan uca koşu (kural tabanlı üretici, hibrit retrieval, 3 demo + 12 sentetik CV): 15/15 başarı, 0 retry, 254 citation'ın tamamı bağlamda. [Özet](outputs/e2e/summary-rule.json) · [Demo ve sunum rehberi](report/Demo_ve_Sunum_Rehberi.md)
+
+## Repo yapısı
+
+```
+schemas.py            Pydantic sözleşmesi (RetrievedChunk, RetrievalResult, JobwiseReport)
+retrieval/            Kişi 1: chunking, BM25, FAISS+E5, RRF, BGE rerank, eval, add_context, eval_citation
+training/             Kişi 2: QLoRA pilot notebook'u ve scripti
+app/                  Kişi 3: parsers, skills, citation, generators, nodes, graph, ui,
+                      gen_synthetic_cvs, filter_dataset, eval_json, eval_e2e
+tests/                pytest (mock retriever + mock LLM)
+data/                 raw, processed, gold_set, synthetic_cvs, demo, train/hybrid/pilot
+outputs/              metrikler, ablation grafiği, QLoRA ve e2e sonuçları
+report/               rapor, sunum anlatımı, demo rehberi
+```
+
+Tüm CV'ler sentetiktir; repoda gerçek kişisel veri veya gizli anahtar yoktur.
+
+## Veri ve retrieval (Kişi 1)
 
 Jobwise, sentetik bir CV ile iş ilanını karşılaştıracak uygulama için kaynak parçaları getirir. Bu çalışma Harun’un veri, retrieval, değerlendirme ve citation görevlerini içerir. QLoRA defteri, ekip eğitimine hazırlık için küçük bir pilot koşu sağlar.
 

@@ -1,0 +1,18 @@
+Synthetic Candidate 06
+Summary
+Senior Data Engineer with 10 year(s) of experience in data engineering.
+
+Experience
+Senior Data Engineer - a public-sector agency (10 years)
+- Built batch ETL pipelines that load sales data into a warehouse.
+- Migrated on-premise SQL jobs to a cloud data platform.
+- Maintained Airflow DAGs for nightly reporting jobs, reducing manual work by 19%.
+
+Projects
+- Portfolio project: designed star-schema tables for analytics teams using spark.
+
+Education
+BSc in Mathematics
+
+Skills
+spark, python, docker, kafka, snowflake, airflow, sql, aws, etl

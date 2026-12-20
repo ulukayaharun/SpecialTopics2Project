@@ -1,0 +1,18 @@
+Synthetic Candidate 12
+Summary
+Mid-level Data Scientist with 3 year(s) of experience in data science.
+
+Experience
+Data Scientist - an e-commerce company (3 years)
+- Trained churn-prediction models on customer data.
+- Cleaned and explored survey data for a research group.
+- Built dashboards that track model performance, reducing manual work by 24%.
+
+Projects
+- Portfolio project: built dashboards that track model performance using machine learning.
+
+Education
+BSc in Computer Engineering
+
+Skills
+machine learning, tensorflow, pandas, a/b testing, statistics, tableau, scikit-learn

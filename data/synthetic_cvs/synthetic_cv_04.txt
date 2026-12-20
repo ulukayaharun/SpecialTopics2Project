@@ -1,0 +1,18 @@
+Synthetic Candidate 04
+Summary
+Mid-level Data Engineer with 5 year(s) of experience in data engineering.
+
+Experience
+Data Engineer - a regional bank (5 years)
+- Built batch ETL pipelines that load sales data into a warehouse.
+- Designed star-schema tables for analytics teams.
+- Migrated on-premise SQL jobs to a cloud data platform, reducing manual work by 37%.
+
+Projects
+- Portfolio project: built batch ETL pipelines that load sales data into a warehouse using aws.
+
+Education
+BSc in Statistics
+
+Skills
+aws, docker, spark, snowflake, airflow, sql, git

@@ -1,0 +1,18 @@
+Synthetic Candidate 11
+Summary
+Mid-level Data Scientist with 3 year(s) of experience in data science.
+
+Experience
+Data Scientist - a logistics company (3 years)
+- Built dashboards that track model performance.
+- Analysed A/B test results for a product team.
+- Trained churn-prediction models on customer data, reducing manual work by 31%.
+
+Projects
+- Portfolio project: built dashboards that track model performance using sql.
+
+Education
+BSc in Management Information Systems
+
+Skills
+sql, python, machine learning, scikit-learn, pandas, git, tensorflow

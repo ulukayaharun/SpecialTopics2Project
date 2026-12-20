@@ -1,0 +1,18 @@
+Synthetic Candidate 19
+Summary
+Mid-level Information Security Analyst with 3 year(s) of experience in security.
+
+Experience
+Information Security Analyst - a mid-size retailer (3 years)
+- Reviewed firewall rules with network administrators.
+- Ran vulnerability scans and tracked remediation tickets.
+- Wrote incident response runbooks for the IT team, reducing manual work by 38%.
+
+Projects
+- Portfolio project: ran vulnerability scans and tracked remediation tickets using splunk.
+
+Education
+MSc in Data Science
+
+Skills
+splunk, siem, wireshark, network security, comptia security+, vulnerability assessment, python

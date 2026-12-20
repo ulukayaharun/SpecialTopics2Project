@@ -1,0 +1,12 @@
+Role: Information Security Analyst
+Protect our computer networks and information systems.
+
+Requirements:
+- Must have experience with incident response and SIEM tools such as Splunk.
+- Vulnerability assessment and risk assessment of company systems are required.
+- Solid knowledge of network security, firewalls and encryption.
+- Linux administration and Python scripting.
+
+Preferred:
+- CISSP or CompTIA Security+ certification is a plus.
+- Familiarity with ISO 27001 and GDPR compliance is desirable.

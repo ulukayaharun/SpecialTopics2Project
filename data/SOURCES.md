@@ -9,3 +9,7 @@
 Jobwise, O*NET® veritabanından meslek koduna göre satır seçti, çekirdek görev cümlelerini birleştirdi ve hazırlık düzeyini bölümledi. Jobwise bu veriyi parçalara ayırdı ve kendi kaynak metadata alanlarını ekledi. USDOL/ETA bu değişiklikleri onaylamış, desteklemiş veya test etmiş değildir. O*NET® USDOL/ETA’nın ticari markasıdır.
 
 Her ilan kaydında Hugging Face veri seti satır numarası ve satır adresi saklanır. Beceriler kaynağın otomatik çıkardığı etiketlerdir. İlanların güncel olduğu ya da etiketlerin eksiksiz biçimde özgün metni yansıttığı varsayılmaz. Meslek profilleri toplu meslek bilgisidir ve tekil ilandaki koşulların yerini tutmaz.
+
+## Uygulama katmanı için sentetik CV'ler
+
+`data/synthetic_cvs/` altındaki 40 CV (5 sektör × junior/mid/senior) ve `data/demo/` altındaki 3 demo senaryosu `python -m app.gen_synthetic_cvs` ile sabit tohumla üretilir. Adaylar "Synthetic Candidate NN" olarak adlandırılır; işverenler genel ifadelerdir ("a regional bank"); tüm sayılar uydurmadır. Gerçek kişisel veri yoktur. Demo ilanları (`data/demo/*/job.txt`) proje ekibi tarafından yazılmış örnek metinlerdir.

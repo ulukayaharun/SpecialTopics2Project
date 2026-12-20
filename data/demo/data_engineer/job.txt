@@ -1,0 +1,12 @@
+Role: Data Engineer (Cloud Analytics)
+We are looking for a Data Engineer to build and maintain our analytics platform.
+
+Requirements:
+- Strong Python and SQL skills are required.
+- Must have hands-on experience building ETL pipelines with Apache Airflow.
+- Experience with Spark and AWS.
+- Data modeling and data warehousing experience with Snowflake or Redshift.
+
+Preferred:
+- Kafka streaming and Docker are a plus.
+- Terraform is nice to have.

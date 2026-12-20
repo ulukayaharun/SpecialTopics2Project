@@ -1,0 +1,17 @@
+Synthetic Candidate 02
+Summary
+Junior Data Engineer with 1 year(s) of experience in data engineering.
+
+Experience
+Junior Data Engineer - a public-sector agency (1 years)
+- Built batch ETL pipelines that load sales data into a warehouse.
+- Migrated on-premise SQL jobs to a cloud data platform.
+
+Projects
+- Portfolio project: built batch ETL pipelines that load sales data into a warehouse using git.
+
+Education
+BSc in Computer Engineering
+
+Skills
+git, docker, kafka, snowflake, etl

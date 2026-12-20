@@ -1,0 +1,18 @@
+Synthetic Candidate 38
+Summary
+Senior-level Backend Developer with 7 year(s) of experience in software.
+
+Experience
+Backend Developer - an e-commerce company (7 years)
+- Developed REST API endpoints for an internal tool.
+- Fixed performance issues in database queries.
+- Wrote unit tests and set up continuous integration, reducing manual work by 26%.
+
+Projects
+- Portfolio project: built React components for a customer portal using javascript.
+
+Education
+BSc in Mathematics
+
+Skills
+javascript, git, rest api, docker, python, react, sql, agile, linux

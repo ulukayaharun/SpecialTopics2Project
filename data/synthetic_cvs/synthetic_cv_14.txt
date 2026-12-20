@@ -1,0 +1,18 @@
+Synthetic Candidate 14
+Summary
+Senior-level Machine Learning Engineer with 8 year(s) of experience in data science.
+
+Experience
+Machine Learning Engineer - a public-sector agency (8 years)
+- Analysed A/B test results for a product team.
+- Built dashboards that track model performance.
+- Trained churn-prediction models on customer data, reducing manual work by 35%.
+
+Projects
+- Portfolio project: cleaned and explored survey data for a research group using scikit-learn.
+
+Education
+BSc in Management Information Systems
+
+Skills
+scikit-learn, machine learning, tensorflow, a/b testing, python, statistics, pandas, tableau, sql

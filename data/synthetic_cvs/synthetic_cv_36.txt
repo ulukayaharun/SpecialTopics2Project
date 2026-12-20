@@ -1,0 +1,18 @@
+Synthetic Candidate 36
+Summary
+Mid-level Software Developer with 3 year(s) of experience in software.
+
+Experience
+Software Developer - a healthcare startup (3 years)
+- Wrote unit tests and set up continuous integration.
+- Developed REST API endpoints for an internal tool.
+- Built React components for a customer portal, reducing manual work by 18%.
+
+Projects
+- Portfolio project: developed REST API endpoints for an internal tool using git.
+
+Education
+BSc in Industrial Engineering
+
+Skills
+git, rest api, react, sql, python, linux, javascript

@@ -1,0 +1,18 @@
+Synthetic Candidate 91
+Summary
+Mid-level Data Engineer with 3 year(s) of experience in data engineering.
+
+Experience
+Data Engineer - a public-sector agency (3 years)
+- Migrated on-premise SQL jobs to a cloud data platform.
+- Built batch ETL pipelines that load sales data into a warehouse.
+- Designed star-schema tables for analytics teams, reducing manual work by 14%.
+
+Projects
+- Portfolio project: migrated on-premise SQL jobs to a cloud data platform using spark.
+
+Education
+MSc in Data Science
+
+Skills
+spark, etl, aws, git, sql, airflow, docker

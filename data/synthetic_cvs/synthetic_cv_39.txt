@@ -1,0 +1,18 @@
+Synthetic Candidate 39
+Summary
+Senior-level Backend Developer with 7 year(s) of experience in software.
+
+Experience
+Backend Developer - a public-sector agency (7 years)
+- Wrote unit tests and set up continuous integration.
+- Fixed performance issues in database queries.
+- Developed REST API endpoints for an internal tool, reducing manual work by 22%.
+
+Projects
+- Portfolio project: fixed performance issues in database queries using unit testing.
+
+Education
+BSc in Statistics
+
+Skills
+unit testing, rest api, linux, git, agile, docker, sql, javascript, react

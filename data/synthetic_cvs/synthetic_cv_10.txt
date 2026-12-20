@@ -1,0 +1,17 @@
+Synthetic Candidate 10
+Summary
+Junior Data Scientist with 2 year(s) of experience in data science.
+
+Experience
+Junior Data Scientist - a public-sector agency (2 years)
+- Trained churn-prediction models on customer data.
+- Analysed A/B test results for a product team.
+
+Projects
+- Portfolio project: analysed A/B test results for a product team using pandas.
+
+Education
+BSc in Computer Engineering
+
+Skills
+pandas, a/b testing, machine learning, tableau, tensorflow

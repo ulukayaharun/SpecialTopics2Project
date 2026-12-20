@@ -1,0 +1,18 @@
+Synthetic Candidate 16
+Summary
+Senior-level Machine Learning Engineer with 10 year(s) of experience in data science.
+
+Experience
+Machine Learning Engineer - a university IT department (10 years)
+- Trained churn-prediction models on customer data.
+- Cleaned and explored survey data for a research group.
+- Analysed A/B test results for a product team, reducing manual work by 35%.
+
+Projects
+- Portfolio project: built dashboards that track model performance using python.
+
+Education
+BSc in Computer Engineering
+
+Skills
+python, a/b testing, statistics, tensorflow, tableau, scikit-learn, machine learning, pandas, sql

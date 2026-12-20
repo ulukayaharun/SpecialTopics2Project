@@ -1,0 +1,17 @@
+Synthetic Candidate 17
+Summary
+Junior SOC Analyst with 1 year(s) of experience in security.
+
+Experience
+Junior SOC Analyst - a university IT department (1 years)
+- Reviewed firewall rules with network administrators.
+- Monitored security alerts in a SIEM and escalated incidents.
+
+Projects
+- Portfolio project: ran vulnerability scans and tracked remediation tickets using wireshark.
+
+Education
+MSc in Data Science
+
+Skills
+wireshark, linux, comptia security+, network security, incident response

@@ -1,0 +1,18 @@
+Synthetic Candidate 15
+Summary
+Senior-level Machine Learning Engineer with 6 year(s) of experience in data science.
+
+Experience
+Machine Learning Engineer - a healthcare startup (6 years)
+- Cleaned and explored survey data for a research group.
+- Analysed A/B test results for a product team.
+- Trained churn-prediction models on customer data, reducing manual work by 33%.
+
+Projects
+- Portfolio project: cleaned and explored survey data for a research group using tableau.
+
+Education
+BSc in Industrial Engineering
+
+Skills
+tableau, sql, machine learning, tensorflow, git, statistics, pandas, a/b testing, python

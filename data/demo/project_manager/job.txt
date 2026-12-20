@@ -1,0 +1,12 @@
+Role: IT Project Management Specialist
+Coordinate the schedule, budget and staffing of software projects.
+
+Requirements:
+- Must have experience with scheduling and budgeting of technical projects.
+- Stakeholder management and clear communication are essential.
+- Agile / Scrum delivery with Jira.
+- Risk assessment and status presentations for clients.
+
+Preferred:
+- PMP certification is a plus.
+- MS Project and Excel reporting skills are desirable.

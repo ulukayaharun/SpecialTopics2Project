@@ -1,0 +1,18 @@
+Synthetic Candidate 23
+Summary
+Senior-level Security Engineer with 8 year(s) of experience in security.
+
+Experience
+Security Engineer - a regional bank (8 years)
+- Wrote incident response runbooks for the IT team.
+- Ran vulnerability scans and tracked remediation tickets.
+- Monitored security alerts in a SIEM and escalated incidents, reducing manual work by 10%.
+
+Projects
+- Portfolio project: reviewed firewall rules with network administrators using risk assessment.
+
+Education
+BSc in Management Information Systems
+
+Skills
+risk assessment, wireshark, siem, python, splunk, vulnerability assessment, comptia security+, linux, incident response

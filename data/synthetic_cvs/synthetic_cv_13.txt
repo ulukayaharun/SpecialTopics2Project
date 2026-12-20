@@ -1,0 +1,18 @@
+Synthetic Candidate 13
+Summary
+Mid-level Data Scientist with 5 year(s) of experience in data science.
+
+Experience
+Data Scientist - a logistics company (5 years)
+- Analysed A/B test results for a product team.
+- Trained churn-prediction models on customer data.
+- Built dashboards that track model performance, reducing manual work by 34%.
+
+Projects
+- Portfolio project: cleaned and explored survey data for a research group using tableau.
+
+Education
+BSc in Statistics
+
+Skills
+tableau, tensorflow, git, sql, machine learning, statistics, a/b testing

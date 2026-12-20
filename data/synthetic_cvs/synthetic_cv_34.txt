@@ -1,0 +1,17 @@
+Synthetic Candidate 34
+Summary
+Junior Web Developer with 0 year(s) of experience in software.
+
+Experience
+Intern - a mid-size retailer (6 months)
+- Developed REST API endpoints for an internal tool.
+- Wrote unit tests and set up continuous integration.
+
+Projects
+- Portfolio project: developed REST API endpoints for an internal tool using docker.
+
+Education
+BSc in Management Information Systems
+
+Skills
+docker, rest api, react, git, javascript

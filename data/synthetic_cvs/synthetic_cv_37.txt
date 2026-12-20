@@ -1,0 +1,18 @@
+Synthetic Candidate 37
+Summary
+Mid-level Software Developer with 4 year(s) of experience in software.
+
+Experience
+Software Developer - an e-commerce company (4 years)
+- Fixed performance issues in database queries.
+- Developed REST API endpoints for an internal tool.
+- Wrote unit tests and set up continuous integration, reducing manual work by 34%.
+
+Projects
+- Portfolio project: built React components for a customer portal using sql.
+
+Education
+BSc in Computer Engineering
+
+Skills
+sql, docker, git, rest api, javascript, python, react

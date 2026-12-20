@@ -1,0 +1,17 @@
+Synthetic Candidate 01
+Summary
+Junior Data Engineer with 2 year(s) of experience in data engineering.
+
+Experience
+Junior Data Engineer - a logistics company (2 years)
+- Maintained Airflow DAGs for nightly reporting jobs.
+- Migrated on-premise SQL jobs to a cloud data platform.
+
+Projects
+- Portfolio project: maintained Airflow DAGs for nightly reporting jobs using sql.
+
+Education
+BSc in Industrial Engineering
+
+Skills
+sql, etl, snowflake, docker, git

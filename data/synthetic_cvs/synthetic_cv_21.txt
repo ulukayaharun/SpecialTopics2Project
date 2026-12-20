@@ -1,0 +1,18 @@
+Synthetic Candidate 21
+Summary
+Mid-level Information Security Analyst with 4 year(s) of experience in security.
+
+Experience
+Information Security Analyst - a telecom provider (4 years)
+- Wrote incident response runbooks for the IT team.
+- Ran vulnerability scans and tracked remediation tickets.
+- Monitored security alerts in a SIEM and escalated incidents, reducing manual work by 29%.
+
+Projects
+- Portfolio project: ran vulnerability scans and tracked remediation tickets using python.
+
+Education
+BSc in Mathematics
+
+Skills
+python, network security, comptia security+, splunk, vulnerability assessment, linux, risk assessment

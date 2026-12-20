@@ -1,0 +1,17 @@
+Synthetic Candidate 92
+Summary
+Junior SOC Analyst with 2 year(s) of experience in security.
+
+Experience
+Junior SOC Analyst - a logistics company (2 years)
+- Ran vulnerability scans and tracked remediation tickets.
+- Monitored security alerts in a SIEM and escalated incidents.
+
+Projects
+- Portfolio project: wrote incident response runbooks for the IT team using vulnerability assessment.
+
+Education
+BSc in Industrial Engineering
+
+Skills
+vulnerability assessment, incident response, python, network security, siem

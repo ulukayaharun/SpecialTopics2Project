@@ -4,3 +4,4 @@ __pycache__/
 .jobwise-cache/
 outputs/adapter/
 outputs/checkpoints/
+outputs/e2e/runs-*.jsonl

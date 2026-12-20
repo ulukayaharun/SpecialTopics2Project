@@ -1,0 +1,17 @@
+Synthetic Candidate 18
+Summary
+Junior SOC Analyst with 0 year(s) of experience in security.
+
+Experience
+Intern - a logistics company (6 months)
+- Reviewed firewall rules with network administrators.
+- Ran vulnerability scans and tracked remediation tickets.
+
+Projects
+- Portfolio project: wrote incident response runbooks for the IT team using python.
+
+Education
+MSc in Data Science
+
+Skills
+python, risk assessment, comptia security+, incident response, network security

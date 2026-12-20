@@ -1,0 +1,17 @@
+Synthetic Candidate 09
+Summary
+Junior Data Scientist with 1 year(s) of experience in data science.
+
+Experience
+Junior Data Scientist - a telecom provider (1 years)
+- Cleaned and explored survey data for a research group.
+- Analysed A/B test results for a product team.
+
+Projects
+- Portfolio project: cleaned and explored survey data for a research group using scikit-learn.
+
+Education
+BSc in Industrial Engineering
+
+Skills
+scikit-learn, machine learning, python, git, pandas

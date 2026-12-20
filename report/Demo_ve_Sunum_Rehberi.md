@@ -1,0 +1,62 @@
+# Jobwise – Demo ve Sunum Rehberi
+
+## Demo öncesi kontrol (5 dk)
+
+```powershell
+.\.venv\Scripts\python -m pytest tests -q          # 10 passed görmelisin
+.\.venv\Scripts\python -m streamlit run app/ui.py  # tarayıcıda http://localhost:8501
+```
+
+İlk analizde retrieval modelleri belleğe yüklendiği için ~10 sn sürer; sunumdan önce bir senaryoyu bir kez çalıştırıp "ısıt". İnternet gerekmez (modeller `.jobwise-cache/` içinde). Kural tabanlı üretici seçili kalsın: GPU veya Ollama gerektirmez.
+
+## Sunum akışı (önerilen ~10 dk)
+
+1. **Sorun (1 dk).** CV önerisi vermek kolay; önerinin neye dayandığını göstermek zor. Jobwise her eksik beceriyi ve her revizyon önerisini kaynak parçaya (`chunk_id`) bağlar.
+2. **Mimari (2 dk).** README'deki şema: parse → beceri çıkarımı → hibrit retrieval (BM25 + FAISS → RRF → BGE) → gap analizi → revizyon önerisi → şema doğrulama → (hata) repair ≤ 2 → fallback. Çıktı Pydantic `JobwiseReport`.
+3. **Retrieval sonuçları (2 dk).** `outputs/retrieval_ablation.png`: Recall@5 BM25 0,590 → Hibrit RRF 0,857; BGE ile MRR 0,614 → 0,656 (35 soruluk ön set).
+4. **Canlı demo (4 dk).** Aşağıdaki 3 senaryo.
+5. **Model ve sınırlılıklar (1 dk).** QLoRA pilotu ve dürüst sonuçlar (aşağıda).
+
+## Üç demo senaryosu
+
+Kenar çubuğunda **Demo senaryosu** listesinden seç → **Analiz et**.
+
+| Senaryo | Sektör | Beklenen uyum | Gösterilecek nokta |
+| --- | --- | ---: | --- |
+| Veri Mühendisi | Veri | 48/100 | CV'de Python yok → kritik eksik. Citation hem ilana (`user_posting`) hem corpus'taki bir Hugging Face ilanına (`hf_…`) gider. |
+| Bilgi Güvenliği Analisti | Siber güvenlik | 47/100 | "Risk assessment" eksikliği O*NET Information Security Analysts görev parçasına (`onet_15-1212.00_…`) bağlanır; alıntı birebir kaynaktan. |
+| BT Proje Yönetimi Uzmanı | İş / yönetim | 74/100 | Yüksek uyum; Agile ve risk assessment kritik eksik, PMP yalnızca "artı". Önem derecesi ilan cümlesinden ("required" / "a plus") çıkarılır. |
+
+Her senaryoda gösterilecek sekmeler:
+- **Beceri analizi:** eksik beceriyi aç → ilandaki kanıt cümlesi + 📎 kaynak + alıntı.
+- **Revizyon önerileri:** üstü çizili özgün CV cümlesi → önerilen metin. Jobwise CV'de olmayan deneyimi uydurmaz; eksik beceri için "yalnızca gerçekten varsa ekle, yoksa kurs/proje planla" der.
+- **Kaynaklar:** modele verilen tüm parçalar, rerank skoru ve hangisine atıf yapıldığı.
+- **Akış izi:** LangGraph düğümleri, süreleri, retry sayısı.
+- **Ek gösterim:** `data/demo/data_engineer/cv.docx` dosyasını yükleyerek DOCX parser'ını göster.
+
+## Değerlendirme tablosu (sunumda gösterilecek sayılar)
+
+| Bileşen | Metrik | Sonuç | Dosya |
+| --- | --- | --- | --- |
+| Retrieval | Recall@5 / MRR (Hibrit RRF + BGE) | 0,833 / 0,656 | `outputs/retrieval_metrics-medium.csv` |
+| Uçtan uca | Başarı oranı (şema + citation doğrulaması) | 15/15 | `outputs/e2e/summary-rule.json` |
+| Uçtan uca | Ortalama süre / retry | 1,55 sn (önbellekli) / 0 | aynı |
+| Citation | Bağlamda bulunan citation | 254/254 | `python -m app.eval_json rule=outputs/e2e/runs-rule.jsonl` |
+| Model | Açık şemayla ayrıştırılabilir JSON (base / QLoRA) | 3/4 / 4/4 | `outputs/qlora-contract/comparison_public.json` |
+| Model | Şemaya uyan rapor (base / QLoRA) | 3/4 / 4/4 | aynı |
+| Model | İçerik desteği açık citation (base / QLoRA) | 5/9 / 5/11 | `outputs/qlora-contract/content_review.csv` |
+
+## Sınırlılıklar (hoca sorarsa dürüstçe)
+
+- **QLoRA pilotu küçük:** 32 eğitim örneği, 8 adım, 4 test örneği. Şema uyumunda QLoRA önde ama içerik desteğinde (hedef ilan seçimi, CV'de olmayan beceri ekleme) sorunlar görüldü. Bu yüzden demo, LLM çıktısını doğrulayan ve gerekirse kural tabanlı yedeğe düşen koruma katmanıyla çalışıyor.
+- **Adapter ağırlıkları repoda yok** (`outputs/adapter/` .gitignore'da); Colab notebook'u yeniden üretir. `hf-qlora` üreticisi GPU ister; `ollama` yolu bu makinede test edilmedi (Ollama kurulu değil).
+- **Corpus veri ağırlıklı:** 40 ilanın hepsi veri rolleri; güvenlik ve proje yönetimi senaryoları O*NET rehberleri ve kullanıcı ilanı üzerinden kaynaklanıyor. Veri Mühendisi için O*NET'te birebir meslek profili yok.
+- **Altın set ön değerlendirme:** 35 soru, tek etiketleyici; iki kişilik bağımsız etiketleme ve 20–30 çıktılık manuel hallucination incelemesi ekip işi olarak tamamlanmalı (`data/gold_review_template.jsonl`, `outputs/qlora-contract/content_review.csv`).
+- **Beceri çıkarımı sözlük tabanlı** (`app/skills.py`, ~130 beceri): sözlükte olmayan beceriyi görmez; uyum skoru ağırlıklı kapsama oranıdır (kritik 3, önemli 2, artı 1).
+- **Etik / gizlilik:** Tüm CV'ler sentetik ("Synthetic Candidate NN"); gerçek kişisel veri yok. Sistem deneyim uydurmaz; öneriler kaynaksız sunulmaz.
+
+## Olası sorular
+
+- *Neden RRF?* Farklı ölçekteki BM25 ve kosinüs skorlarını normalize etmeden, yalnız sıralar üzerinden birleştirir (`1/(60+sıra)`).
+- *Hallucination'ı nasıl önlüyorsunuz?* `sema_dogrulama` düğümü: bağlamda olmayan `chunk_id`, yanlış `source`, birebir geçmeyen alıntı veya CV'de yazmayan "eşleşen beceri" hata sayılır → model hata listesiyle 2 kez onarılır → yine olmazsa yedek rapor. `tests/test_pipeline.py::test_hallucinated_citation_is_rejected` bunu sınar.
+- *LangGraph neden?* Koşullu kenar (doğrulama → repair / fallback / bitiş) ve düğüm bazında iz/süre tutmak için; akış `app/graph.py::build_graph` içinde.

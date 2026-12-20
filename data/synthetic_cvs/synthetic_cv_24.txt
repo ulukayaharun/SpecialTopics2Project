@@ -1,0 +1,18 @@
+Synthetic Candidate 24
+Summary
+Senior-level Security Engineer with 6 year(s) of experience in security.
+
+Experience
+Security Engineer - an e-commerce company (6 years)
+- Ran vulnerability scans and tracked remediation tickets.
+- Wrote incident response runbooks for the IT team.
+- Monitored security alerts in a SIEM and escalated incidents, reducing manual work by 31%.
+
+Projects
+- Portfolio project: monitored security alerts in a SIEM and escalated incidents using comptia security+.
+
+Education
+BSc in Statistics
+
+Skills
+comptia security+, network security, splunk, incident response, siem, risk assessment, python, vulnerability assessment, linux
