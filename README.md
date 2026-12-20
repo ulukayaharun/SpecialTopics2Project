@@ -54,7 +54,7 @@ Terminalden:
 | `--generator` | Açıklama |
 | --- | --- |
 | `rule` (varsayılan) | Çevrimdışı, deterministik ve kaynaklı rapor; LLM yedeği olarak da kullanılır. |
-| `ollama:qwen2.5:7b` | Yerel Ollama sunucusu (`ollama pull qwen2.5:7b`). QLoRA adapter GGUF'a çevrilirse aynı yol kullanılır. |
+| `ollama:qwen2.5:7b` | Yerel Ollama sunucusu (`ollama pull qwen2.5:7b`). GPU'suz makinede çalışır ama yavaştır (CPU'da bir rapor ~20–25 dk; `JOBWISE_OLLAMA_TIMEOUT` ile süre sınırı ayarlanır). QLoRA adapter GGUF'a çevrilirse aynı yol kullanılır. |
 | `hf-qlora` / `hf-base` | Qwen2.5-7B-Instruct 4-bit + `outputs/adapter` QLoRA adapter'ı (GPU, transformers/peft/bitsandbytes). |
 
 ## Testler ve ölçümler

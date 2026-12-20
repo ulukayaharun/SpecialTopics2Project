@@ -45,11 +45,15 @@ Her senaryoda gösterilecek sekmeler:
 | Model | Açık şemayla ayrıştırılabilir JSON (base / QLoRA) | 3/4 / 4/4 | `outputs/qlora-contract/comparison_public.json` |
 | Model | Şemaya uyan rapor (base / QLoRA) | 3/4 / 4/4 | aynı |
 | Model | İçerik desteği açık citation (base / QLoRA) | 5/9 / 5/11 | `outputs/qlora-contract/content_review.csv` |
+| Uygulama içi LLM (Colab T4) | Geçerli rapor, yedek (hf-base / hf-qlora) | 5/5, 0 / 5/5, 0 | Colab: `outputs/e2e/summary-hf-*.json` |
+| Uygulama içi LLM (Colab T4) | İlk çıktı şeması · ilk denemede tam doğrulama | 4/5 · 4/5 / 5/5 · 3/5 | Colab: `outputs/e2e/model_comparison.csv` |
+| Uygulama içi LLM (Colab T4) | Ortalama süre · rapor başına citation | 196 sn · 7,2 / 137 sn · 3,2 | aynı |
+| Ollama qwen2.5:7b (CPU) | Güvenlik senaryosu | geçerli rapor, 1 onarım, ~24 dk | `python -m app.graph … --generator ollama:qwen2.5:7b` |
 
 ## Sınırlılıklar (hoca sorarsa dürüstçe)
 
 - **QLoRA pilotu küçük:** 32 eğitim örneği, 8 adım, 4 test örneği. Şema uyumunda QLoRA önde ama içerik desteğinde (hedef ilan seçimi, CV'de olmayan beceri ekleme) sorunlar görüldü. Bu yüzden demo, LLM çıktısını doğrulayan ve gerekirse kural tabanlı yedeğe düşen koruma katmanıyla çalışıyor.
-- **Adapter ağırlıkları repoda yok** (`outputs/adapter/` .gitignore'da); Colab notebook'u yeniden üretir. `hf-qlora` üreticisi GPU ister; `ollama` yolu bu makinede test edilmedi (Ollama kurulu değil).
+- **Adapter ağırlıkları repoda yok** (`outputs/adapter/` .gitignore'da); Colab notebook'u yeniden üretir. `hf-qlora` üreticisi GPU ister. `ollama:qwen2.5:7b` yolu bu makinede (GPU'suz) gerçek modelle test edildi: güvenlik senaryosunda 1 onarım turundan sonra şemaya ve citation kontrolüne uyan rapor üretti, ama CPU'da ~24 dk sürdü ve tek revizyon önerisi CV'de olmayan Splunk'ı beceri listesine eklemeyi önerdi. Bu yüzden canlı demoda kural tabanlı üretici kullanılmalı.
 - **Corpus veri ağırlıklı:** 40 ilanın hepsi veri rolleri; güvenlik ve proje yönetimi senaryoları O*NET rehberleri ve kullanıcı ilanı üzerinden kaynaklanıyor. Veri Mühendisi için O*NET'te birebir meslek profili yok.
 - **Altın set ön değerlendirme:** 35 soru, tek etiketleyici; iki kişilik bağımsız etiketleme ve 20–30 çıktılık manuel hallucination incelemesi ekip işi olarak tamamlanmalı (`data/gold_review_template.jsonl`, `outputs/qlora-contract/content_review.csv`).
 - **Beceri çıkarımı sözlük tabanlı** (`app/skills.py`, ~130 beceri): sözlükte olmayan beceriyi görmez; uyum skoru ağırlıklı kapsama oranıdır (kritik 3, önemli 2, artı 1).
