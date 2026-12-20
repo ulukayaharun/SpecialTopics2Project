@@ -1,0 +1,12 @@
+{
+  "reviewed_total": 44,
+  "population": 320,
+  "coverage": 0.138,
+  "new_reviewed": 32,
+  "factual_pass": 44,
+  "revision_is_verbatim_copy": 32,
+  "missing_skills_truncated_to_3": 13,
+  "duplicate_skill_in_posting": 2,
+  "all_importance_important": true,
+  "finding": "Hedefler olgusal olarak doğru, ama öğretici değil: revizyonlar kopya, eksik beceriler 3 ile sınırlı, önem dereceleri ayırt edilmiyor ve CV'ler tek satırlık şablonlar. QLoRA'nın zayıf revizyonlarının ve az eksik beceri bildirmesinin olası nedeni."
+}

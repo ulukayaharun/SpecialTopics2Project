@@ -1,13 +1,45 @@
-example_id,split,skill_match,cv_fact_preservation,review_status
-pilot_hf_000089_08,train,pass,pass,reviewed
-pilot_hf_000030_08,train,pass,pass,reviewed
-pilot_hf_000092_08,train,pass,pass,reviewed
-pilot_hf_000032_08,train,pass,pass,reviewed
-pilot_hf_000053_08,train,pass,pass,reviewed
-pilot_hf_000060_08,train,pass,pass,reviewed
-pilot_hf_000085_08,train,pass,pass,reviewed
-pilot_hf_000093_08,train,pass,pass,reviewed
-pilot_hf_000090_04,val,pass,pass,reviewed
-pilot_hf_000035_04,val,pass,pass,reviewed
-pilot_hf_000079_04,test,pass,pass,reviewed
-pilot_hf_000011_04,test,pass,pass,reviewed
+example_id,split,skill_match,cv_fact_preservation,review_status,reviewer,note
+pilot_hf_000089_08,train,pass,pass,reviewed,ekip (ilk tur),
+pilot_hf_000030_08,train,pass,pass,reviewed,ekip (ilk tur),
+pilot_hf_000092_08,train,pass,pass,reviewed,ekip (ilk tur),
+pilot_hf_000032_08,train,pass,pass,reviewed,ekip (ilk tur),
+pilot_hf_000053_08,train,pass,pass,reviewed,ekip (ilk tur),
+pilot_hf_000060_08,train,pass,pass,reviewed,ekip (ilk tur),
+pilot_hf_000085_08,train,pass,pass,reviewed,ekip (ilk tur),
+pilot_hf_000093_08,train,pass,pass,reviewed,ekip (ilk tur),
+pilot_hf_000090_04,val,pass,pass,reviewed,ekip (ilk tur),
+pilot_hf_000035_04,val,pass,pass,reviewed,ekip (ilk tur),
+pilot_hf_000079_04,test,pass,pass,reviewed,ekip (ilk tur),
+pilot_hf_000011_04,test,pass,pass,reviewed,ekip (ilk tur),
+pilot_hf_000027_04,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000006_01,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası; eksik beceriler 3 ile sınırlı (6 eksikten 3)
+pilot_hf_000039_05,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000073_07,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000098_03,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000005_04,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000054_06,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası; eksik beceriler 3 ile sınırlı (4 eksikten 3)
+pilot_hf_000065_04,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası; eksik beceriler 3 ile sınırlı (4 eksikten 3)
+pilot_hf_000050_06,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000045_08,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000059_01,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000074_06,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası; eksik beceriler 3 ile sınırlı (4 eksikten 3)
+pilot_hf_000037_02,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası; eksik beceriler 3 ile sınırlı (10 eksikten 3)
+pilot_hf_000009_02,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası; eksik beceriler 3 ile sınırlı (8 eksikten 3); ilan listesinde tekrar eden beceri
+pilot_hf_000100_04,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000061_06,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası; eksik beceriler 3 ile sınırlı (8 eksikten 3)
+pilot_hf_000052_07,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası; eksik beceriler 3 ile sınırlı (9 eksikten 3)
+pilot_hf_000068_01,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000051_03,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000043_06,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000109_08,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000013_06,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası; eksik beceriler 3 ile sınırlı (7 eksikten 3); ilan listesinde tekrar eden beceri
+pilot_hf_000003_08,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası; eksik beceriler 3 ile sınırlı (6 eksikten 3)
+pilot_hf_000015_05,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000093_03,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası; eksik beceriler 3 ile sınırlı (4 eksikten 3)
+pilot_hf_000085_03,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000030_07,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası; eksik beceriler 3 ile sınırlı (12 eksikten 3)
+pilot_hf_000093_01,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası; eksik beceriler 3 ile sınırlı (5 eksikten 3)
+pilot_hf_000092_05,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000073_08,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000074_04,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası
+pilot_hf_000053_06,train,pass,pass,reviewed,Claude (yardımlı; ekip onayı bekliyor),olgusal olarak doğru (elle okundu); revizyon önerisi orijinal cümlenin birebir kopyası

@@ -1,0 +1,356 @@
+{
+  "summary": {
+    "pairs": 370,
+    "first_relevant_in_pool": 45,
+    "second_relevant": 99,
+    "first_relevant_total": 46,
+    "first_relevant_outside_pool": 1,
+    "percent_agreement": 0.849,
+    "cohen_kappa": 0.533,
+    "mean_jaccard": 0.431,
+    "disagreements": 56,
+    "second_only": 55,
+    "first_only": 1,
+    "queries_without_second_relevant": [
+      "q29"
+    ]
+  },
+  "disagreements": [
+    {
+      "query_id": "q01",
+      "chunk_id": "onet_15-1252.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q01",
+      "chunk_id": "onet_15-1252.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q02",
+      "chunk_id": "onet_15-1252.00_medium_00_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q03",
+      "chunk_id": "onet_15-1254.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q04",
+      "chunk_id": "onet_15-1254.00_medium_01_0110",
+      "first": 1,
+      "second": 0
+    },
+    {
+      "query_id": "q04",
+      "chunk_id": "onet_15-1254.00_medium_00_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q05",
+      "chunk_id": "onet_15-1212.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q05",
+      "chunk_id": "onet_15-1212.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q06",
+      "chunk_id": "onet_15-1212.00_medium_00_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q07",
+      "chunk_id": "onet_15-1211.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q07",
+      "chunk_id": "onet_15-1211.00_medium_01_0220",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q08",
+      "chunk_id": "onet_15-1242.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q08",
+      "chunk_id": "onet_15-1242.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q09",
+      "chunk_id": "onet_15-1242.00_medium_00_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q10",
+      "chunk_id": "onet_15-1244.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q10",
+      "chunk_id": "onet_15-1244.00_medium_01_0220",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q10",
+      "chunk_id": "onet_15-1244.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q11",
+      "chunk_id": "onet_15-1241.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q11",
+      "chunk_id": "onet_15-1241.00_medium_01_0220",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q12",
+      "chunk_id": "onet_15-1232.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q12",
+      "chunk_id": "onet_15-1232.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q13",
+      "chunk_id": "onet_15-1251.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q13",
+      "chunk_id": "onet_15-1251.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q14",
+      "chunk_id": "onet_15-2051.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q14",
+      "chunk_id": "onet_15-2051.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q15",
+      "chunk_id": "onet_15-2051.00_medium_00_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q16",
+      "chunk_id": "onet_15-2031.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q16",
+      "chunk_id": "onet_15-2031.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q17",
+      "chunk_id": "onet_15-2031.00_medium_00_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q18",
+      "chunk_id": "onet_15-2041.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q18",
+      "chunk_id": "onet_15-2041.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q18",
+      "chunk_id": "onet_15-2041.00_medium_01_0220",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q19",
+      "chunk_id": "onet_13-1161.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q19",
+      "chunk_id": "onet_13-1161.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q20",
+      "chunk_id": "onet_13-1161.00_medium_00_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q21",
+      "chunk_id": "onet_13-1111.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q22",
+      "chunk_id": "onet_13-1111.00_medium_00_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q23",
+      "chunk_id": "onet_13-1082.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q23",
+      "chunk_id": "onet_13-1082.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q24",
+      "chunk_id": "onet_13-1081.00_medium_01_0220",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q25",
+      "chunk_id": "onet_13-1081.00_medium_00_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q26",
+      "chunk_id": "onet_15-1254.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q27",
+      "chunk_id": "onet_15-1212.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q27",
+      "chunk_id": "onet_15-1212.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q28",
+      "chunk_id": "onet_15-1211.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q30",
+      "chunk_id": "onet_15-1244.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q31",
+      "chunk_id": "onet_15-1241.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q31",
+      "chunk_id": "onet_15-1241.00_medium_01_0220",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q32",
+      "chunk_id": "onet_15-1232.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q32",
+      "chunk_id": "onet_15-1232.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q33",
+      "chunk_id": "onet_15-2051.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q33",
+      "chunk_id": "onet_15-2051.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q34",
+      "chunk_id": "onet_13-1082.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q34",
+      "chunk_id": "onet_13-1082.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q35",
+      "chunk_id": "onet_13-1161.00_medium_01_0110",
+      "first": 0,
+      "second": 1
+    },
+    {
+      "query_id": "q35",
+      "chunk_id": "onet_13-1161.00_medium_01_0000",
+      "first": 0,
+      "second": 1
+    }
+  ]
+}

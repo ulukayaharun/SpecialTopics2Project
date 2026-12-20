@@ -23,7 +23,7 @@ Kenar çubuğunda **Demo senaryosu** listesinden seç → **Analiz et**.
 
 | Senaryo | Sektör | Beklenen uyum | Gösterilecek nokta |
 | --- | --- | ---: | --- |
-| Veri Mühendisi | Veri | 48/100 | CV'de Python yok → kritik eksik. Citation hem ilana (`user_posting`) hem corpus'taki bir Hugging Face ilanına (`hf_…`) gider. |
+| Veri Mühendisi | Veri | 67/100 | CV'de Python yok → kritik eksik. Citation hem ilana (`user_posting`) hem corpus'taki bir Hugging Face ilanına (`hf_…`) gider. |
 | Bilgi Güvenliği Analisti | Siber güvenlik | 47/100 | "Risk assessment" eksikliği O*NET Information Security Analysts görev parçasına (`onet_15-1212.00_…`) bağlanır; alıntı birebir kaynaktan. |
 | BT Proje Yönetimi Uzmanı | İş / yönetim | 74/100 | Yüksek uyum; Agile ve risk assessment kritik eksik, PMP yalnızca "artı". Önem derecesi ilan cümlesinden ("required" / "a plus") çıkarılır. |
 
@@ -41,7 +41,7 @@ Her senaryoda gösterilecek sekmeler:
 | Retrieval | Recall@5 / MRR (Hibrit RRF + BGE) | 0,833 / 0,656 | `outputs/retrieval_metrics-medium.csv` |
 | Uçtan uca | Başarı oranı (şema + citation doğrulaması) | 15/15 | `outputs/e2e/summary-rule.json` |
 | Uçtan uca | Ortalama süre / retry | 1,55 sn (önbellekli) / 0 | aynı |
-| Citation | Bağlamda bulunan citation | 254/254 | `python -m app.eval_json rule=outputs/e2e/runs-rule.jsonl` |
+| Citation | Bağlamda bulunan citation | 244/244 | `python -m app.eval_json rule=outputs/e2e/runs-rule.jsonl` |
 | Model | Açık şemayla ayrıştırılabilir JSON (base / QLoRA) | 3/4 / 4/4 | `outputs/qlora-contract/comparison_public.json` |
 | Model | Şemaya uyan rapor (base / QLoRA) | 3/4 / 4/4 | aynı |
 | Model | İçerik desteği açık citation (base / QLoRA) | 5/9 / 5/11 | `outputs/qlora-contract/content_review.csv` |
@@ -49,14 +49,18 @@ Her senaryoda gösterilecek sekmeler:
 | Uygulama içi LLM (Colab T4) | İlk çıktı şeması · ilk denemede tam doğrulama | 4/5 · 4/5 / 5/5 · 3/5 | Colab: `outputs/e2e/model_comparison.csv` |
 | Uygulama içi LLM (Colab T4) | Ortalama süre · rapor başına citation | 196 sn · 7,2 / 137 sn · 3,2 | aynı |
 | Ollama qwen2.5:7b (CPU) | Güvenlik senaryosu | geçerli rapor, 1 onarım, ~24 dk | `python -m app.graph … --generator ollama:qwen2.5:7b` |
+| Manuel inceleme | Desteksiz iddia (kural / qlora / Ollama / base) | %0 / %9,5 / %15,4 / %21,7 | `outputs/review/hallucination_summary.json` |
+| Eğitim verisi | Elle incelenen hedef | 44/320 (%13,8), olgusal hata yok | `outputs/hybrid-citation/target_quality_summary.json` |
+| Altın set | İki etiketçi uyumu | %84,9 · κ 0,53 | `outputs/gold_agreement.json` |
 
 ## Sınırlılıklar (hoca sorarsa dürüstçe)
 
 - **QLoRA pilotu küçük:** 32 eğitim örneği, 8 adım, 4 test örneği. Şema uyumunda QLoRA önde ama içerik desteğinde (hedef ilan seçimi, CV'de olmayan beceri ekleme) sorunlar görüldü. Bu yüzden demo, LLM çıktısını doğrulayan ve gerekirse kural tabanlı yedeğe düşen koruma katmanıyla çalışıyor.
 - **Adapter ağırlıkları repoda yok** (`outputs/adapter/` .gitignore'da); Colab notebook'u yeniden üretir. `hf-qlora` üreticisi GPU ister. `ollama:qwen2.5:7b` yolu bu makinede (GPU'suz) gerçek modelle test edildi: güvenlik senaryosunda 1 onarım turundan sonra şemaya ve citation kontrolüne uyan rapor üretti, ama CPU'da ~24 dk sürdü ve tek revizyon önerisi CV'de olmayan Splunk'ı beceri listesine eklemeyi önerdi. Bu yüzden canlı demoda kural tabanlı üretici kullanılmalı.
 - **Corpus veri ağırlıklı:** 40 ilanın hepsi veri rolleri; güvenlik ve proje yönetimi senaryoları O*NET rehberleri ve kullanıcı ilanı üzerinden kaynaklanıyor. Veri Mühendisi için O*NET'te birebir meslek profili yok.
-- **Altın set ön değerlendirme:** 35 soru, tek etiketleyici; iki kişilik bağımsız etiketleme ve 20–30 çıktılık manuel hallucination incelemesi ekip işi olarak tamamlanmalı (`data/gold_review_template.jsonl`, `outputs/qlora-contract/content_review.csv`).
-- **Beceri çıkarımı sözlük tabanlı** (`app/skills.py`, ~130 beceri): sözlükte olmayan beceriyi görmez; uyum skoru ağırlıklı kapsama oranıdır (kritik 3, önemli 2, artı 1).
+- **Altın set:** 35 soru. İkinci etiketleme kör ama LLM (Claude) yardımıyla yapıldı; κ 0,53. Uyuşmazlıkların çoğu ilk etiketlerin tek bölümle sınırlı olmasından. Hibrit > BM25 sonucu her etiket setinde korunuyor; BGE'nin RRF'ye üstünlüğü etikete duyarlı. İnsan etiketçi onayı hâlâ önerilir.
+- **Manuel inceleme:** 26 rapor / 359 iddia; LLM raporlarının hepsi elle okundu. En sık LLM hatası eksik beceriyi koşulsuz beceri listesine eklemek. İnceleme kural tabanlı sözlükte bir hata da buldu (star-schema → data modeling), düzeltildi.
+- **Beceri çıkarımı sözlük tabanlı** (`app/skills.py`, ~130 beceri + Türkçe eşanlamlılar): sözlükte olmayan beceriyi görmez; uyum skoru ağırlıklı kapsama oranıdır (kritik 3, önemli 2, artı 1).
 - **Etik / gizlilik:** Tüm CV'ler sentetik ("Synthetic Candidate NN"); gerçek kişisel veri yok. Sistem deneyim uydurmaz; öneriler kaynaksız sunulmaz.
 
 ## Olası sorular

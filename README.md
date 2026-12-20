@@ -60,14 +60,30 @@ Terminalden:
 ## Testler ve ölçümler
 
 ```powershell
-.\.venv\Scripts\python -m pytest tests -q                 # 10 test: parser, beceri, citation, repair/fallback döngüsü
+.\.venv\Scripts\python -m pytest tests -q                 # 18 test: parser, beceri (Türkçe dahil), citation, repair/fallback, Ollama/HF yolları
 .\.venv\Scripts\python -m app.gen_synthetic_cvs            # 40 sentetik CV + 3 demo senaryosu
 .\.venv\Scripts\python -m app.eval_e2e                     # uçtan uca başarı oranı, ortalama süre, retry sayısı
 .\.venv\Scripts\python -m app.eval_json base=base.jsonl qlora=qlora.jsonl   # JSON/şema/citation (aynı script)
 .\.venv\Scripts\python -m app.filter_dataset data/hybrid/pilot/train.jsonl temiz.jsonl  # model_validate filtresi
+.\.venv\Scripts\python -m app.review_outputs outputs/e2e/runs-rule.jsonl outputs/e2e/runs-hf-base.jsonl outputs/e2e/runs-hf-qlora.jsonl outputs/e2e/runs-ollama.jsonl  # iddia düzeyinde hallucination incelemesi
+.\.venv\Scripts\python -m training.review_targets --sample 32   # eğitim hedeflerinin kalite kontrolü (%10+)
+.\.venv\Scripts\python -m retrieval.agreement                  # altın set: iki etiketçi uyumu (Cohen's kappa) ve metrikler
 ```
 
-Son uçtan uca koşu (kural tabanlı üretici, hibrit retrieval, 3 demo + 12 sentetik CV): 15/15 başarı, 0 retry, 254 citation'ın tamamı bağlamda. [Özet](outputs/e2e/summary-rule.json) · [Demo ve sunum rehberi](report/Demo_ve_Sunum_Rehberi.md)
+Son uçtan uca koşu (kural tabanlı üretici, hibrit retrieval, 3 demo + 12 sentetik CV): 15/15 başarı, 0 retry, 244 citation'ın tamamı bağlamda. Gerçek LLM yolları (Colab T4'te hf-base/hf-qlora, CPU'da Ollama) aynı akışta 11/11 geçerli rapor üretti. [Özet](outputs/e2e/) · [Demo ve sunum rehberi](report/Demo_ve_Sunum_Rehberi.md) · [Proje raporu](report/Jobwise_Proje_Raporu.pdf)
+
+### Değerlendirme sonuçları
+
+| Değerlendirme | Sonuç | Dosya |
+| --- | --- | --- |
+| Hallucination incelemesi (26 rapor, 359 iddia) | Desteksiz iddia: kural %0 · hf-qlora %9,5 · Ollama %15,4 · hf-base %21,7 | `outputs/review/` |
+| Eğitim verisi kalite kontrolü | 44/320 örnek (%13,8) elle incelendi; olgusal hata yok, revizyon hedefleri kopya | `outputs/hybrid-citation/target_quality_*` |
+| Altın set ikinci etiketleme (kör, LLM yardımlı) | Uyum %84,9 · Cohen's κ 0,53; hibrit > BM25 her etiket setinde | `outputs/gold_agreement.json`, `outputs/retrieval_metrics-by_annotator.csv` |
+| Base vs QLoRA (uygulama içi, 5'er koşu) | İlk çıktı şeması 4/5 vs 5/5; tam doğrulama 4/5 vs 3/5 | `outputs/e2e/model_comparison.csv` |
+
+Manuel kararlar `outputs/review/manual_verdicts.csv` dosyasındadır ve Claude yardımıyla verilmiştir; ekip son onayı vermelidir.
+
+**Adapter ağırlıkları:** repoda yok (≈160 MB). Colab defteri `training/Jobwise_App_Colab_Test.ipynb` yeniden üretir; paylaşılan kopya bağlantısı: _(Drive/HF bağlantısı eklenecek)_.
 
 ## Repo yapısı
 
@@ -129,7 +145,7 @@ python -m retrieval.prepare_pilot --group-query --output-name hybrid
 
 ## Ölçüm ve Colab
 
-`outputs/bm25_baseline.csv` yerelde ölçülen sözcüksel referanstır. Tam deney `outputs/retrieval_metrics-*.csv`, dört satırlık `outputs/retrieval_ablation.csv` ve `outputs/retrieval_ablation.png` üretir. `--profile all` ile tam ablation diğer iki parça boyutu için de çalıştırılabilir. Bağımsız ikinci etiketleme için `data/gold_review_template.jsonl` ve `data/processed/chunks-medium.jsonl` dosyalarını kullan. Citation ölçümü, aynı örnek kimliğine sahip `retrieved_context` ve `report` çiftlerini okur.
+`outputs/bm25_baseline.csv` yerelde ölçülen sözcüksel referanstır. Tam deney `outputs/retrieval_metrics-*.csv`, dört satırlık `outputs/retrieval_ablation.csv` ve `outputs/retrieval_ablation.png` üretir. `--profile all` ile tam ablation diğer iki parça boyutu için de çalıştırılabilir. İkinci etiketleme `data/gold_set-second_annotator.jsonl` içinde; uyum ve metrikler için `python -m retrieval.agreement`. İnsan etiketçi için boş şablon: `data/gold_review_template.jsonl`. Citation ölçümü, aynı örnek kimliğine sahip `retrieved_context` ve `report` çiftlerini okur.
 
 ```powershell
 python -m retrieval.eval_citation predictions.jsonl outputs/citation --reviews reviews.jsonl

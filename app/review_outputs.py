@@ -30,6 +30,13 @@ HIGHLIGHT = re.compile(r"highlight|emphasi[sz]e|showcase|vurgula", re.IGNORECASE
 NUMBER = re.compile(r"\d+(?:[.,]\d+)?\s*%|\b\d{2,}\b")
 
 
+def mentioned(skill, text):
+    """find_mention, plus tokens of a comma-separated skill list ("Skills: java, r, go"), where short names are lowercase."""
+    if find_mention(skill, text):
+        return True
+    return re.search(r"(?:^|[,:]\s*)" + re.escape(skill) + r"(?=\s*(?:[,.;]|$))", text, re.IGNORECASE | re.MULTILINE) is not None
+
+
 def load_cases():
     cases = {}
     for name in DEMO_JOBS:
@@ -46,15 +53,15 @@ def review_report(report, cv, job, context):
     chunks.setdefault(POSTING_ID, job)
     rows = []
     for skill in report.get("matched_skills", []):
-        ok = find_mention(skill.lower(), cv) is not None
+        ok = mentioned(skill.lower(), cv)
         rows.append(("matched_skill", skill, "supported" if ok else "unsupported", "" if ok else "CV'de geçmiyor"))
     missing = []
     for item in report.get("missing_skills", []):
         skill = item["skill"].lower()
         missing.append(skill)
-        in_cv = find_mention(skill, cv) is not None
+        in_cv = mentioned(skill, cv)
         cited = [chunks.get(c["chunk_id"], "") for c in item.get("citations", [])]
-        in_source = find_mention(skill, job) is not None or any(find_mention(skill, text) for text in cited)
+        in_source = mentioned(skill, job) or any(mentioned(skill, text) for text in cited)
         if in_cv:
             rows.append(("missing_skill", item["skill"], "unsupported", "CV'de zaten var"))
         elif not in_source:
