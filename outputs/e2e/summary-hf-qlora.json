@@ -1,13 +1,13 @@
 {
   "generator": "hf-qlora",
   "retrieval": "hybrid_rerank",
-  "runs": 5,
+  "runs": 8,
   "success_rate": 1,
-  "avg_seconds": 137.15,
-  "avg_retries": 0.4,
+  "avg_seconds": 310.17,
+  "avg_retries": 0.62,
   "fallback_runs": 0,
-  "avg_citations_per_report": 3.2,
+  "avg_citations_per_report": 11.2,
   "generator_errors": 0,
   "first_attempt_valid": 3,
-  "llm_report_runs": 5
+  "llm_report_runs": 8
 }

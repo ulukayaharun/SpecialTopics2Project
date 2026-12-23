@@ -79,6 +79,12 @@ def bullets(section_text):
             for line in (section_text or "").split("\n") if len(line.strip()) > 3]
 
 
+def work_items(section_text):
+    """Achievement lines only: when a section uses bullets, employer and date lines are left out."""
+    lines = [line for line in (section_text or "").split("\n") if re.match(r"^\s*[\-•*·▪◦]\s*\S", line)]
+    return bullets("\n".join(lines) if lines else section_text)
+
+
 def parse_job(text):
     """Return the posting's title and cleaned text."""
     text = clean(text)

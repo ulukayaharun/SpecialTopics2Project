@@ -1,0 +1,15 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "gpu": "Tesla T4",
+  "train_rows_available": 230,
+  "examples_seen": 460,
+  "optimizer_steps": 116,
+  "epochs_requested": 2,
+  "train_seconds": 3089.3,
+  "first_loss": 0.83017,
+  "last_loss": 0.00798,
+  "validation_rows": 10,
+  "validation_loss_before": 0.79552,
+  "validation_loss_after": 0.01134,
+  "peak_memory_gb": 9.11
+}

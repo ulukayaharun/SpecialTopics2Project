@@ -1,3 +1,3 @@
 model,rows,strict_json,extracted_json,schema_valid,citations,citations_in_context,source_match,json_valid_rate,schema_valid_rate,citation_presence_rate
-base,5,4,4,4,27,27,27,0.8,0.8,1.0
-qlora,5,5,5,5,14,14,14,1.0,1.0,1.0
+base,8,5,8,6,36,36,36,1.0,0.75,1.0
+qlora,8,8,8,8,103,103,103,1.0,1.0,1.0

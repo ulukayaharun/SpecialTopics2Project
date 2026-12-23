@@ -5,7 +5,7 @@
 | Ekip üyesi | Rol | Ana çıktılar |
 | --- | --- | --- |
 | Harun Ulukaya | Kişi 1: Veri ve Retrieval | `retrieval/`, altın set, ablation, context'li eğitim verisi, citation ölçümü |
-| Hüsna Öçmaz | Kişi 2: Model ve Fine-tuning | `training/` QLoRA pilotu, base vs QLoRA karşılaştırması |
+| Hüsna Öçmaz | Kişi 2: Model ve Fine-tuning | `training/` QLoRA pilotu ve ana koşusu, base vs QLoRA karşılaştırması |
 | Muhammet Emin Saçıntı | Kişi 3: Orkestrasyon ve Uygulama | `app/` LangGraph akışı, parser, arayüz, sentetik CV'ler, ölçüm scriptleri, `tests/` |
 
 ## Mimari
@@ -21,6 +21,7 @@ CV (PDF/DOCX/TXT) + İş ilanı
 
 - `app/graph.py` LangGraph `StateGraph`'ı kurar; `langgraph` yoksa aynı kontrol akışını sıralı çalıştırır.
 - `sema_dogrulama` düğümü hem Pydantic şemasını hem de kaynakları denetler: her citation'ın `chunk_id`'si modele verilen bağlamda olmalı, `source` eşleşmeli, alıntı parçada birebir geçmeli; `matched_skills` CV'de yazmalı (plan 5.4).
+- Aynı düğüm içeriği de denetler (`content_problems`): eksik beceri CV'de zaten geçiyorsa veya hedef ilanda istenmiyorsa, revizyon CV'de olmayan bir beceri ya da sayı ekliyorsa ("yalnızca gerçekten varsa" gibi koşullu öneriler hariç) veya özet eksik bir beceriyi "vurgula" diyorsa rapor reddedilir. Uyum skorunu ve eşleşen beceri listesini model değil akış hesaplar.
 - Hata varsa hata listesiyle model en fazla 2 kez yeniden çağrılır, sonra kural tabanlı yedek rapor üretilir. Böylece demo her zaman geçerli, kaynaklı bir rapor gösterir.
 - Kullanıcının yapıştırdığı ilan, bağlama `user_posting` kimlikli ek bir parça olarak girer; ilana dair iddialar ilanın kendisine atıf yapabilir.
 
@@ -60,41 +61,53 @@ Terminalden:
 ## Testler ve ölçümler
 
 ```powershell
-.\.venv\Scripts\python -m pytest tests -q                 # 18 test: parser, beceri (Türkçe dahil), citation, repair/fallback, Ollama/HF yolları
+.\.venv\Scripts\python -m pytest tests -q                 # 32 test: parser, beceri, citation, içerik kontrolleri, repair/fallback, Ollama/HF yolları, arayüz
 .\.venv\Scripts\python -m app.gen_synthetic_cvs            # 40 sentetik CV + 3 demo senaryosu
 .\.venv\Scripts\python -m app.eval_e2e                     # uçtan uca başarı oranı, ortalama süre, retry sayısı
 .\.venv\Scripts\python -m app.eval_json base=base.jsonl qlora=qlora.jsonl   # JSON/şema/citation (aynı script)
 .\.venv\Scripts\python -m app.filter_dataset data/hybrid/pilot/train.jsonl temiz.jsonl  # model_validate filtresi
 .\.venv\Scripts\python -m app.review_outputs outputs/e2e/runs-rule.jsonl outputs/e2e/runs-hf-base.jsonl outputs/e2e/runs-hf-qlora.jsonl outputs/e2e/runs-ollama.jsonl  # iddia düzeyinde hallucination incelemesi
+.\.venv\Scripts\python -m app.replay_checks outputs/e2e/pilot/runs-hf-qlora.jsonl  # eski koşuları güncel kontrollerle yeniden sınar
 .\.venv\Scripts\python -m training.review_targets --sample 32   # eğitim hedeflerinin kalite kontrolü (%10+)
 .\.venv\Scripts\python -m retrieval.agreement                  # altın set: iki etiketçi uyumu (Cohen's kappa) ve metrikler
 ```
 
-Son uçtan uca koşu (kural tabanlı üretici, hibrit retrieval, 3 demo + 12 sentetik CV): 15/15 başarı, 0 retry, 244 citation'ın tamamı bağlamda. Gerçek LLM yolları (Colab T4'te hf-base/hf-qlora, CPU'da Ollama) aynı akışta 11/11 geçerli rapor üretti. [Özet](outputs/e2e/) · [Demo ve sunum rehberi](report/Demo_ve_Sunum_Rehberi.md) · [Proje raporu](report/Jobwise_Proje_Raporu.pdf)
+Son uçtan uca koşu (kural tabanlı üretici, hibrit retrieval, 3 demo + 12 sentetik CV): 15/15 başarı, 0 retry, 244 citation'ın tamamı bağlamda. İçerik kontrolleri açıkken Colab T4'te hf-qlora 8/8, hf-base 3/8 kendi geçerli raporunu üretti; base'in kalan 5 senaryosu kaynaklı yedek rapora düştü. [Özet](outputs/e2e/) · [Demo ve sunum rehberi](report/Demo_ve_Sunum_Rehberi.md) · [Proje raporu](report/Jobwise_Proje_Raporu.pdf)
 
 ### Değerlendirme sonuçları
 
 | Değerlendirme | Sonuç | Dosya |
 | --- | --- | --- |
-| Hallucination incelemesi (26 rapor, 359 iddia) | Desteksiz iddia: kural %0 · hf-qlora %9,5 · Ollama %15,4 · hf-base %21,7 | `outputs/review/` |
+| **QLoRA ana koşusu** (8 senaryo, içerik kontrolleri açık) | Geçerli model raporu: QLoRA 8/8, base 3/8 · ilk denemede 3/8 ve 0/8 · ilk çıktıda desteklenen revizyon 47/47 ve 2/10 | `outputs/e2e/summary-hf-*.json`, `outputs/review/*-main-first.*` |
+| QLoRA ana eğitimi (230 örnek, 2 epoch, T4) | Doğrulama kaybı 0,796 → 0,011; 116 adım, 51 dk | `outputs/qlora-main/` |
+| Pilot hallucination incelemesi (26 rapor, 359 iddia) | Desteksiz iddia: kural %0 · hf-qlora %9,5 · Ollama %15,4 · hf-base %21,7 | `outputs/review/` |
 | Eğitim verisi kalite kontrolü | 44/320 örnek (%13,8) elle incelendi; olgusal hata yok, revizyon hedefleri kopya | `outputs/hybrid-citation/target_quality_*` |
 | Altın set ikinci etiketleme (kör, LLM yardımlı) | Uyum %84,9 · Cohen's κ 0,53; hibrit > BM25 her etiket setinde | `outputs/gold_agreement.json`, `outputs/retrieval_metrics-by_annotator.csv` |
-| Base vs QLoRA (uygulama içi, 5'er koşu) | İlk çıktı şeması 4/5 vs 5/5; tam doğrulama 4/5 vs 3/5 | `outputs/e2e/model_comparison.csv` |
+| Pilot, base vs QLoRA (5'er koşu, eski doğrulama) | İlk çıktı şeması 4/5 vs 5/5; tam doğrulama 4/5 vs 3/5 | `outputs/e2e/pilot/` |
 
-Manuel kararlar `outputs/review/manual_verdicts.csv` dosyasındadır ve Claude yardımıyla verilmiştir; ekip son onayı vermelidir.
+Manuel kararlar `outputs/review/manual_verdicts.csv` dosyasındadır ve Claude yardımıyla verilmiştir; ekip son onayı vermelidir. Ana koşunun iddia etiketleri otomatiktir ve henüz elle onaylanmamıştır. Eğitim hedeflerini kural tabanlı üretici yazdığı için QLoRA onun biçimini öğrenir; 8 senaryo genelleme için küçüktür.
 
-**Adapter ağırlıkları:** repoda yok (≈160 MB). Colab defteri `training/Jobwise_App_Colab_Test.ipynb` yeniden üretir; paylaşılan kopya bağlantısı: _(Drive/HF bağlantısı eklenecek)_.
+**Adapter ağırlıkları:** repoda yok (≈160 MB). `training/Jobwise_QLoRA_Main.ipynb` yeniden üretir; paylaşılan kopya bağlantısı: _(Drive/HF bağlantısı eklenecek)_.
+
+## QLoRA ana koşusu
+
+```powershell
+.\.venv\Scripts\python -m training.make_targets         # data/main: 230 eğitim / 30 doğrulama / 25 test, ilana göre ayrılmış
+.\.venv\Scripts\python -m training.make_main_notebook   # training/Jobwise_QLoRA_Main.ipynb (kod ve veri içinde)
+```
+
+Hedefler, uygulamadaki kural tabanlı üreticinin zengin çıktısıdır (tüm eksikler, önem dereceleri, koşullu öneriler). Eğitim istemi ile uygulamadaki `hf-*` istemi aynı koddan gelir (`build_compact_messages`). Demo ilanları ve `data/synthetic_cvs` eğitimde kullanılmaz. Defteri Colab'a yükle, T4 GPU seç, tümünü çalıştır; `jobwise_main_results.zip` içindeki `outputs/adapter` klasörünü repoya kopyala.
 
 ## Repo yapısı
 
 ```
 schemas.py            Pydantic sözleşmesi (RetrievedChunk, RetrievalResult, JobwiseReport)
 retrieval/            Kişi 1: chunking, BM25, FAISS+E5, RRF, BGE rerank, eval, add_context, eval_citation
-training/             Kişi 2: QLoRA pilot notebook'u ve scripti
+training/             Kişi 2: QLoRA pilotu; ana koşu: make_targets, qlora_main, make_main_notebook
 app/                  Kişi 3: parsers, skills, citation, generators, nodes, graph, ui,
                       gen_synthetic_cvs, filter_dataset, eval_json, eval_e2e
 tests/                pytest (mock retriever + mock LLM)
-data/                 raw, processed, gold_set, synthetic_cvs, demo, train/hybrid/pilot
+data/                 raw, processed, gold_set, synthetic_cvs, demo, train/hybrid/pilot, main (ana QLoRA koşusu)
 outputs/              metrikler, ablation grafiği, QLoRA ve e2e sonuçları
 report/               rapor, sunum anlatımı, demo rehberi
 ```

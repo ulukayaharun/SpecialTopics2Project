@@ -12,7 +12,7 @@ from pathlib import Path
 
 from schemas import JobwiseReport
 from .citation import POSTING_ID, POSTING_SOURCE, cite_chunk, cite_skill
-from .parsers import bullets
+from .parsers import bullets, work_items
 from .skills import find_mention, pretty
 
 SYSTEM = (
@@ -59,18 +59,20 @@ class RuleBasedGenerator:
         guides = guide_chunks(context)
         top_matched = [skill for skill in state["requirements_order"] if skill in matched][:4]
         summary_lines = bullets(sections.get("summary", ""))
+        evidence_text = " ".join(sections.get(name, "") for name in ("experience", "projects"))
+        listed_only = [skill for skill in top_matched if find_mention(skill, evidence_text) is None]
+        proven = [skill for skill in top_matched if skill not in listed_only]
         if top_matched:
             suggestions.append({
                 "cv_section": "summary",
                 "original_text": summary_lines[0] if summary_lines else None,
-                "suggested_text": (f"Candidate targeting the {title} role, with demonstrated work in "
-                                   f"{', '.join(map(pretty, top_matched))}."),
+                "suggested_text": (f"Candidate targeting the {title} role, with "
+                                   f"{'demonstrated work in' if proven else 'skills in'} "
+                                   f"{', '.join(map(pretty, proven or top_matched))}."),
                 "rationale": ("Open the CV with the posting's own keywords that the CV already proves; "
                               "recruiters and ATS filters scan the summary first."),
-                "citations": [c.model_dump() for c in cite_skill(top_matched[0], context, prefer_corpus=False)],
+                "citations": [c.model_dump() for c in cite_skill((proven or top_matched)[0], context, prefer_corpus=False)],
             })
-        evidence_text = " ".join(sections.get(name, "") for name in ("experience", "projects"))
-        listed_only = [skill for skill in top_matched if find_mention(skill, evidence_text) is None]
         for skill in listed_only[:2]:
             suggestions.append({
                 "cv_section": "projects" if sections.get("projects") else "experience",
@@ -80,7 +82,7 @@ class RuleBasedGenerator:
                 "rationale": f"{pretty(skill)} is listed in the skills section only; the posting asks for it, so show evidence.",
                 "citations": [c.model_dump() for c in cite_skill(skill, context)],
             })
-        experience = bullets(sections.get("experience", "")) + bullets(sections.get("projects", ""))
+        experience = work_items(sections.get("experience", "")) + work_items(sections.get("projects", ""))
         unquantified = next((line for line in experience if not re.search(r"\d", line) and len(line.split()) > 4), None)
         if unquantified:
             citation = cite_chunk(guides[0]) if guides else cite_skill(top_matched[0] if top_matched else "", context)[0]
@@ -138,11 +140,50 @@ def build_messages(state, feedback=None, previous=None):
     schema = json.dumps(JobwiseReport.model_json_schema(), ensure_ascii=False)
     messages = [{"role": "system", "content": SYSTEM + "\nJSON schema: " + schema},
                 {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]
-    if feedback:
-        messages += [{"role": "assistant", "content": previous or ""},
-                     {"role": "user", "content": "The previous answer was rejected:\n- " + "\n- ".join(feedback[:12])
-                      + "\nReturn only the corrected JSON object."}]
-    return messages
+    return messages + repair_messages(feedback, previous)
+
+
+REPORT_CONTRACT = (
+    "Keys: job_title; match_score (integer 0-100); matched_skills (list of strings); missing_skills (list of "
+    "{skill, category: technical|soft|tool|certification|domain, importance: critical|important|nice_to_have, "
+    "evidence_in_job, citations}); revision_suggestions (list of {cv_section: summary|experience|education|skills|"
+    "projects|certifications|other, original_text, suggested_text, rationale, citations}); overall_summary; "
+    "schema_version \"1.0\". Each citation is {chunk_id, source, quote}; quote is optional and must be verbatim. "
+    "Every missing skill and suggestion needs a citation. A missing skill is requested in the posting and absent "
+    "from the CV. Advise adding an absent skill only with the words 'Only if you genuinely have it'."
+)
+
+
+def compact_context(context, ranked=4, guides=2, words=60):
+    """Posting in full, the best ranked chunks and occupation guides, shortened to keep the prompt small."""
+    posting, corpus = context[0], context[1:]
+    chosen = corpus[:ranked]
+    chosen += [chunk for chunk in guide_chunks(corpus) if chunk not in chosen][:guides]
+    return [{**posting, "text": posting["text"][:2500]}] + [
+        {**chunk, "text": " ".join(chunk["text"].split()[:words])} for chunk in chosen]
+
+
+def build_compact_messages(state, feedback=None, previous=None):
+    """Prompt of the Hugging Face arms. training/make_targets.py trains on exactly this text."""
+    payload = {
+        "cv": state["cv_text"][:3500], "job_title": state["job"]["title"],
+        "detected_job_skills": [{key: item[key] for key in ("skill", "category", "importance")}
+                                for item in state["requirements"]],
+        "detected_cv_skills": state["cv_skills"],
+        "retrieved_context": [{key: chunk[key] for key in ("chunk_id", "text", "source")}
+                              for chunk in compact_context(state["context"])],
+    }
+    messages = [{"role": "system", "content": f"{SYSTEM} {REPORT_CONTRACT}"},
+                {"role": "user", "content": json.dumps(payload, ensure_ascii=False, separators=(",", ":"))}]
+    return messages + repair_messages(feedback, previous)
+
+
+def repair_messages(feedback, previous):
+    if not feedback:
+        return []
+    return [{"role": "assistant", "content": previous or ""},
+            {"role": "user", "content": "The previous answer was rejected:\n- " + "\n- ".join(feedback[:12])
+             + "\nReturn only the corrected JSON object."}]
 
 
 def extract_json(text):
@@ -194,7 +235,7 @@ class HFGenerator:
     exactly as in the training pilot's comparison, so a T4 holds only one 7B copy.
     """
 
-    def __init__(self, base=None, adapter=ADAPTER, use_adapter=True, max_new_tokens=1200):
+    def __init__(self, base=None, adapter=ADAPTER, use_adapter=True, max_new_tokens=1600):
         self.base = base or os.environ.get("JOBWISE_HF_BASE", "Qwen/Qwen2.5-7B-Instruct")
         self.adapter = adapter if adapter and os.path.isdir(adapter) else None
         if use_adapter and not self.adapter:
@@ -234,7 +275,7 @@ class HFGenerator:
         import torch
 
         model, tokenizer = self._load()
-        prompt = tokenizer.apply_chat_template(build_messages(state, feedback, previous),
+        prompt = tokenizer.apply_chat_template(build_compact_messages(state, feedback, previous),
                                                tokenize=False, add_generation_prompt=True)
         inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
         adapter_off = model.disable_adapter() if self.adapter and not self.use_adapter else nullcontext()

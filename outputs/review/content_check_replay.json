@@ -1,0 +1,208 @@
+{
+  "runs-rule": {
+    "reports": 15,
+    "still_accepted": 15,
+    "rows": [
+      {
+        "id": "demo_data_engineer",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "demo_security_analyst",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "demo_project_manager",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_38",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_05",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_08",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_30",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_15",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_12",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_36",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_33",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_09",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_17",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_40",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_39",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      }
+    ]
+  },
+  "runs-hf-base": {
+    "reports": 5,
+    "still_accepted": 0,
+    "rows": [
+      {
+        "id": "demo_data_engineer",
+        "accepted": false,
+        "content_problems": [
+          "missing_skills[1]: 'data modeling' is already in the CV",
+          "missing_skills[2]: 'data warehousing' is already in the CV",
+          "revision_suggestions[0]: suggested_text adds python, snowflake, redshift, which the CV does not contain; use only CV facts or start the suggestion with 'Only if you genuinely have it'"
+        ],
+        "provenance_problems": []
+      },
+      {
+        "id": "demo_security_analyst",
+        "accepted": false,
+        "content_problems": [
+          "revision_suggestions[0]: suggested_text adds splunk, linux, risk assessment, encryption, which the CV does not contain; use only CV facts or start the suggestion with 'Only if you genuinely have it'"
+        ],
+        "provenance_problems": []
+      },
+      {
+        "id": "demo_project_manager",
+        "accepted": false,
+        "content_problems": [
+          "missing_skills[2]: 'presentation' is already in the CV",
+          "missing_skills[4]: 'ms project' is already in the CV",
+          "missing_skills[5]: 'excel' is already in the CV",
+          "revision_suggestions[0]: suggested_text adds agile, risk assessment, which the CV does not contain; use only CV facts or start the suggestion with 'Only if you genuinely have it'"
+        ],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_38",
+        "accepted": false,
+        "content_problems": [
+          "revision_suggestions[0]: suggested_text adds etl, airflow, spark, aws, data modeling, data warehousing, snowflake, redshift, which the CV does not contain; use only CV facts or start the suggestion with 'Only if you genuinely have it'"
+        ],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_05",
+        "accepted": false,
+        "content_problems": [
+          "missing_skills[1]: 'data modeling' is already in the CV",
+          "missing_skills[2]: 'data warehousing' is already in the CV"
+        ],
+        "provenance_problems": []
+      }
+    ]
+  },
+  "runs-hf-qlora": {
+    "reports": 5,
+    "still_accepted": 2,
+    "rows": [
+      {
+        "id": "demo_data_engineer",
+        "accepted": false,
+        "content_problems": [
+          "missing_skills[1]: 'data modeling' is already in the CV",
+          "overall_summary: tells the candidate to highlight missing skills: python, data modeling"
+        ],
+        "provenance_problems": []
+      },
+      {
+        "id": "demo_security_analyst",
+        "accepted": false,
+        "content_problems": [
+          "revision_suggestions[0]: suggested_text adds linux, which the CV does not contain; use only CV facts or start the suggestion with 'Only if you genuinely have it'"
+        ],
+        "provenance_problems": []
+      },
+      {
+        "id": "demo_project_manager",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_38",
+        "accepted": true,
+        "content_problems": [],
+        "provenance_problems": []
+      },
+      {
+        "id": "synthetic_cv_05",
+        "accepted": false,
+        "content_problems": [
+          "missing_skills[1]: 'data modeling' is already in the CV"
+        ],
+        "provenance_problems": []
+      }
+    ]
+  },
+  "runs-ollama": {
+    "reports": 1,
+    "still_accepted": 0,
+    "rows": [
+      {
+        "id": "demo_security_analyst",
+        "accepted": false,
+        "content_problems": [
+          "revision_suggestions[0]: suggested_text adds splunk, which the CV does not contain; use only CV facts or start the suggestion with 'Only if you genuinely have it'",
+          "overall_summary: tells the candidate to highlight missing skills: splunk, compliance"
+        ],
+        "provenance_problems": []
+      }
+    ]
+  }
+}

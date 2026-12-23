@@ -19,15 +19,13 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from .citation import POSTING_ID
+from .citation import CONDITIONAL, HIGHLIGHT, NUMBER, POSTING_ID
 from .gen_synthetic_cvs import DEMO_JOBS
+from .generators import extract_json
 from .skills import extract_skills, find_mention
 from .eval_e2e import DATA, SECTOR_JOB, read_jsonl
 
 OUT = Path("outputs/review")
-CONDITIONAL = re.compile(r"only if|genuinely|if you have|yalnızca|gerçekten", re.IGNORECASE)
-HIGHLIGHT = re.compile(r"highlight|emphasi[sz]e|showcase|vurgula", re.IGNORECASE)
-NUMBER = re.compile(r"\d+(?:[.,]\d+)?\s*%|\b\d{2,}\b")
 
 
 def mentioned(skill, text):
@@ -92,6 +90,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("runs", nargs="+")
     parser.add_argument("--manual", default=str(OUT / "manual_verdicts.csv"))
+    parser.add_argument("--tag", default="", help="Suffix for the output files, e.g. -main")
     args = parser.parse_args()
     cases = load_cases()
     manual = {}
@@ -104,8 +103,12 @@ def main():
     for path in args.runs:
         for run in read_jsonl(Path(path)):
             report = run.get("report")
-            if isinstance(report, str):
-                report = json.loads(report)
+            if isinstance(report, str):  # raw first answers (outputs/e2e/raw-*.jsonl) may not be valid JSON
+                try:
+                    report = extract_json(report)
+                except ValueError:
+                    print(f"{path}: {run['id']} skipped, invalid JSON")
+                    continue
             if not report or run["id"] not in cases:
                 continue
             generator = run.get("mode", Path(path).stem)
@@ -119,7 +122,7 @@ def main():
                                  "reviewer": m.get("reviewer", ""), "note": m.get("note", ""), "final_verdict": final})
                 stats[generator][(claim, final)] += 1
                 stats[generator]["_reports_" + run["id"]] = 1
-    with open(OUT / "hallucination_review.csv", "w", encoding="utf-8", newline="") as handle:
+    with open(OUT / f"hallucination_review{args.tag}.csv", "w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(out_rows[0]))
         writer.writeheader()
         writer.writerows(out_rows)
@@ -137,7 +140,7 @@ def main():
         entry["claims"] = claims
         entry["unsupported_rate"] = round(unsupported / claims, 3) if claims else None
         summary[generator] = entry
-    (OUT / "hallucination_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / f"hallucination_summary{args.tag}.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 

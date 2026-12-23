@@ -1,0 +1,249 @@
+generator,run_id,claim,value,auto_verdict,auto_reason,manual_verdict,reviewer,note,final_verdict
+hf:base,demo_data_engineer,matched_skill,sql,supported,,,,,supported
+hf:base,demo_data_engineer,matched_skill,etl,supported,,,,,supported
+hf:base,demo_data_engineer,matched_skill,data warehousing,supported,,,,,supported
+hf:base,demo_data_engineer,matched_skill,data modeling,supported,,,,,supported
+hf:base,demo_data_engineer,matched_skill,spark,supported,,,,,supported
+hf:base,demo_data_engineer,matched_skill,aws,supported,,,,,supported
+hf:base,demo_data_engineer,matched_skill,airflow,supported,,,,,supported
+hf:base,demo_data_engineer,missing_skill,python,supported,,,,,supported
+hf:base,demo_data_engineer,missing_skill,snowflake,supported,,,,,supported
+hf:base,demo_data_engineer,missing_skill,redshift,supported,,,,,supported
+hf:base,demo_data_engineer,revision,"Only if you genuinely have it: spark, etl, aws, git, sql, airflow, docker, python, snowflake, redshift",supported,koşullu öneri,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,matched_skill,Incident response,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,matched_skill,SIEM,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,matched_skill,Vulnerability assessment,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,matched_skill,Network security,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,matched_skill,Python,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,missing_skill,Splunk,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,missing_skill,Risk assessment,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,missing_skill,Encryption,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,missing_skill,Linux,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,missing_skill,CISSP,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,missing_skill,CompTIA Security+,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,missing_skill,ISO 27001,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,missing_skill,GDPR,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,revision,"Candidate targeting the Information Security Analyst role, with demonstrated work in Incident response, SIEM, Vulnerability assessment.",supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,revision,"Add one bullet that shows where you actually used Network security, e.g. 'Used Network security to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,revision,"Ran vulnerability scans and tracked remediation tickets (add a measurable result: scale, % improvement or time saved).",supported,,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,revision,Only if you genuinely have it: add Splunk with a concrete example. Otherwise plan a short course or project on Splunk and list it once completed.,supported,koşullu öneri,,,,supported
+rule_based_fallback (after hf:base),demo_security_analyst,revision,Only if you genuinely have it: add Risk assessment with a concrete example. Otherwise plan a short course or project on Risk assessment and list it once complet,supported,koşullu öneri,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,matched_skill,Scheduling,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,matched_skill,Budgeting,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,matched_skill,Stakeholder management,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,matched_skill,Communication,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,matched_skill,Jira,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,matched_skill,Presentation,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,matched_skill,MS Project,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,matched_skill,Excel,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,missing_skill,Agile,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,missing_skill,Risk assessment,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,missing_skill,PMP,supported,,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,revision,"Candidate targeting the IT Project Management Specialist role, with demonstrated work in Scheduling, Budgeting, Stakeholder management.",supported,,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,revision,"Add one bullet that shows where you actually used Communication, e.g. 'Used Communication to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,revision,"Tracked project budgets and reported variances to managers (add a measurable result: scale, % improvement or time saved).",supported,,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,revision,Only if you genuinely have it: add Agile with a concrete example. Otherwise plan a short course or project on Agile and list it once completed.,supported,koşullu öneri,,,,supported
+rule_based_fallback (after hf:base),demo_project_manager,revision,Only if you genuinely have it: add Risk assessment with a concrete example. Otherwise plan a short course or project on Risk assessment and list it once complet,supported,koşullu öneri,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,matched_skill,Python,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,matched_skill,SQL,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,matched_skill,Docker,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,missing_skill,ETL,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,missing_skill,Airflow,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,missing_skill,Spark,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,missing_skill,AWS,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,missing_skill,Data modeling,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,missing_skill,Data warehousing,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,missing_skill,Snowflake,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,missing_skill,Redshift,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with skills in Python, SQL, Docker.",supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,revision,"Add one bullet that shows where you actually used Python, e.g. 'Used Python to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,revision,"Add one bullet that shows where you actually used SQL, e.g. 'Used SQL to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,revision,"Developed REST API endpoints for an internal tool (add a measurable result: scale, % improvement or time saved).",supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,revision,Only if you genuinely have it: add ETL with a concrete example. Otherwise plan a short course or project on ETL and list it once completed.,supported,koşullu öneri,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_38,revision,Only if you genuinely have it: add Airflow with a concrete example. Otherwise plan a short course or project on Airflow and list it once completed.,supported,koşullu öneri,,,,supported
+hf:base,synthetic_cv_05,matched_skill,sql,supported,,,,,supported
+hf:base,synthetic_cv_05,matched_skill,python,supported,,,,,supported
+hf:base,synthetic_cv_05,matched_skill,etl,supported,,,,,supported
+hf:base,synthetic_cv_05,matched_skill,airflow,supported,,,,,supported
+hf:base,synthetic_cv_05,matched_skill,data warehousing,supported,,,,,supported
+hf:base,synthetic_cv_05,matched_skill,aws,supported,,,,,supported
+hf:base,synthetic_cv_05,matched_skill,snowflake,supported,,,,,supported
+hf:base,synthetic_cv_05,missing_skill,spark,supported,,,,,supported
+hf:base,synthetic_cv_05,revision,"etl, data warehousing, sql, data modeling, airflow, statistics, aws, snowflake, git, python, spark",supported,koşullu öneri,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,matched_skill,Python,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,matched_skill,SQL,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,matched_skill,ETL,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,matched_skill,Airflow,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,matched_skill,Spark,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,matched_skill,AWS,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,matched_skill,Data warehousing,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,matched_skill,Snowflake,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,matched_skill,Kafka,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,matched_skill,Docker,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,missing_skill,Data modeling,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,missing_skill,Redshift,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,missing_skill,Terraform,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in SQL, ETL, Airflow.",supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,revision,"Add one bullet that shows where you actually used Python, e.g. 'Used Python to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,revision,"Built batch ETL pipelines that load sales data into a warehouse (add a measurable result: scale, % improvement or time saved).",supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,revision,Only if you genuinely have it: add Data modeling with a concrete example. Otherwise plan a short course or project on Data modeling and list it once completed.,supported,koşullu öneri,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_08,revision,Only if you genuinely have it: add Redshift with a concrete example. Otherwise plan a short course or project on Redshift and list it once completed.,supported,koşullu öneri,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_30,matched_skill,Scheduling,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_30,matched_skill,Budgeting,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_30,matched_skill,Stakeholder management,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_30,matched_skill,Communication,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_30,matched_skill,Agile,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_30,matched_skill,Jira,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_30,matched_skill,Risk assessment,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_30,matched_skill,Presentation,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_30,matched_skill,MS Project,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_30,matched_skill,Excel,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_30,missing_skill,PMP,supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_30,revision,"Candidate targeting the IT Project Management Specialist role, with demonstrated work in Scheduling, Stakeholder management, Communication.",supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_30,revision,"Add one bullet that shows where you actually used Budgeting, e.g. 'Used Budgeting to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+rule_based_fallback (after hf:base),synthetic_cv_30,revision,"Prepared status presentations for client stakeholders (add a measurable result: scale, % improvement or time saved).",supported,,,,,supported
+hf:base,synthetic_cv_15,matched_skill,python,supported,,,,,supported
+hf:base,synthetic_cv_15,matched_skill,sql,supported,,,,,supported
+hf:base,synthetic_cv_15,missing_skill,ETL,supported,,,,,supported
+hf:base,synthetic_cv_15,missing_skill,Apache Airflow,supported,,,,,supported
+hf:base,synthetic_cv_15,missing_skill,Spark,supported,,,,,supported
+hf:base,synthetic_cv_15,missing_skill,AWS,supported,,,,,supported
+hf:base,synthetic_cv_15,missing_skill,Data Modeling,supported,,,,,supported
+hf:base,synthetic_cv_15,missing_skill,Snowflake,supported,,,,,supported
+hf:base,synthetic_cv_15,missing_skill,Redshift,supported,,,,,supported
+hf:base,synthetic_cv_15,revision,"machine learning, tableau, sql, tensorflow, git, statistics, pandas, a/b testing, python, Only if you genuinely have it ETL, Only if you genuinely have it Apach",supported,koşullu öneri,,,,supported
+hf:qlora,demo_data_engineer,matched_skill,SQL,supported,,,,,supported
+hf:qlora,demo_data_engineer,matched_skill,ETL,supported,,,,,supported
+hf:qlora,demo_data_engineer,matched_skill,Airflow,supported,,,,,supported
+hf:qlora,demo_data_engineer,matched_skill,Spark,supported,,,,,supported
+hf:qlora,demo_data_engineer,matched_skill,AWS,supported,,,,,supported
+hf:qlora,demo_data_engineer,matched_skill,Docker,supported,,,,,supported
+hf:qlora,demo_data_engineer,missing_skill,Python,supported,,,,,supported
+hf:qlora,demo_data_engineer,missing_skill,Snowflake,supported,,,,,supported
+hf:qlora,demo_data_engineer,missing_skill,Redshift,supported,,,,,supported
+hf:qlora,demo_data_engineer,missing_skill,Kafka,supported,,,,,supported
+hf:qlora,demo_data_engineer,missing_skill,Terraform,supported,,,,,supported
+hf:qlora,demo_data_engineer,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in SQL, ETL, Spark.",supported,,,,,supported
+hf:qlora,demo_data_engineer,revision,"Add one bullet that shows where you actually used Airflow, e.g. 'Used Airflow to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+hf:qlora,demo_data_engineer,revision,"Add one bullet that shows where you actually used AWS, e.g. 'Used AWS to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+hf:qlora,demo_data_engineer,revision,"Migrated on-premise SQL jobs to a cloud data platform (add a measurable result: scale, % improvement or time saved).",supported,,,,,supported
+hf:qlora,demo_data_engineer,revision,Only if you genuinely have it: add Python with a concrete example. Otherwise plan a short course or project on Python and list it once completed.,supported,koşullu öneri,,,,supported
+hf:qlora,demo_data_engineer,revision,Only if you genuinely have it: add Snowflake with a concrete example. Otherwise plan a short course or project on Snowflake and list it once completed.,supported,koşullu öneri,,,,supported
+hf:qlora,demo_security_analyst,matched_skill,incident response,supported,,,,,supported
+hf:qlora,demo_security_analyst,matched_skill,siem,supported,,,,,supported
+hf:qlora,demo_security_analyst,matched_skill,vulnerability assessment,supported,,,,,supported
+hf:qlora,demo_security_analyst,matched_skill,network security,supported,,,,,supported
+hf:qlora,demo_security_analyst,matched_skill,python,supported,,,,,supported
+hf:qlora,demo_security_analyst,missing_skill,splunk,supported,,,,,supported
+hf:qlora,demo_security_analyst,missing_skill,risk assessment,supported,,,,,supported
+hf:qlora,demo_security_analyst,missing_skill,encryption,supported,,,,,supported
+hf:qlora,demo_security_analyst,missing_skill,linux,supported,,,,,supported
+hf:qlora,demo_security_analyst,missing_skill,CISSP,supported,,,,,supported
+hf:qlora,demo_security_analyst,missing_skill,CompTIA Security+,supported,,,,,supported
+hf:qlora,demo_security_analyst,missing_skill,ISO 27001,supported,,,,,supported
+hf:qlora,demo_security_analyst,missing_skill,GDPR,supported,,,,,supported
+hf:qlora,demo_security_analyst,missing_skill,compliance,supported,,,,,supported
+hf:qlora,demo_security_analyst,revision,"Candidate targeting the Information Security Analyst role, with demonstrated work in incident response, vulnerability assessment.",supported,,,,,supported
+hf:qlora,demo_security_analyst,revision,"Add one bullet that shows where you actually used SIEM, e.g. 'Used SIEM to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+hf:qlora,demo_security_analyst,revision,"Ran vulnerability scans and tracked remediation tickets (add a measurable result: scale, % improvement or time saved).",supported,,,,,supported
+hf:qlora,demo_security_analyst,revision,Only if you genuinely have it: add splunk with a concrete example. Otherwise plan a short course or project on splunk and list it once completed.,supported,koşullu öneri,,,,supported
+hf:qlora,demo_security_analyst,revision,Only if you genuinely have it: add risk assessment with a concrete example. Otherwise plan a short course or project on risk assessment and list it once complet,supported,koşullu öneri,,,,supported
+hf:qlora,demo_project_manager,matched_skill,scheduling,supported,,,,,supported
+hf:qlora,demo_project_manager,matched_skill,stakeholder management,supported,,,,,supported
+hf:qlora,demo_project_manager,matched_skill,communication,supported,,,,,supported
+hf:qlora,demo_project_manager,matched_skill,jira,supported,,,,,supported
+hf:qlora,demo_project_manager,matched_skill,excel,supported,,,,,supported
+hf:qlora,demo_project_manager,matched_skill,ms project,supported,,,,,supported
+hf:qlora,demo_project_manager,missing_skill,agile,supported,,,,,supported
+hf:qlora,demo_project_manager,missing_skill,risk assessment,supported,,,,,supported
+hf:qlora,demo_project_manager,missing_skill,pmp,supported,,,,,supported
+hf:qlora,demo_project_manager,revision,"Candidate targeting the IT Project Management Specialist role, with demonstrated work in scheduling, stakeholder management.",supported,,,,,supported
+hf:qlora,demo_project_manager,revision,"Add one bullet that shows where you actually used communication, e.g. 'Used communication to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+hf:qlora,demo_project_manager,revision,"Add one bullet that shows where you actually used jira, e.g. 'Used jira to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+hf:qlora,demo_project_manager,revision,"Tracked project budgets and reported variances to managers (add a measurable result: scale, % improvement or time saved).",supported,,,,,supported
+hf:qlora,demo_project_manager,revision,Only if you genuinely have it: add agile with a concrete example. Otherwise plan a short course or project on agile and list it once completed.,supported,koşullu öneri,,,,supported
+hf:qlora,synthetic_cv_38,matched_skill,Python,supported,,,,,supported
+hf:qlora,synthetic_cv_38,matched_skill,SQL,supported,,,,,supported
+hf:qlora,synthetic_cv_38,matched_skill,Docker,supported,,,,,supported
+hf:qlora,synthetic_cv_38,missing_skill,ETL,supported,,,,,supported
+hf:qlora,synthetic_cv_38,missing_skill,Apache Airflow,supported,,,,,supported
+hf:qlora,synthetic_cv_38,missing_skill,Spark,supported,,,,,supported
+hf:qlora,synthetic_cv_38,missing_skill,AWS,supported,,,,,supported
+hf:qlora,synthetic_cv_38,missing_skill,Data modeling,supported,,,,,supported
+hf:qlora,synthetic_cv_38,missing_skill,Data warehousing,supported,,,,,supported
+hf:qlora,synthetic_cv_38,missing_skill,Snowflake,supported,,,,,supported
+hf:qlora,synthetic_cv_38,missing_skill,Redshift,supported,,,,,supported
+hf:qlora,synthetic_cv_38,missing_skill,Kafka,supported,,,,,supported
+hf:qlora,synthetic_cv_38,missing_skill,Terraform,supported,,,,,supported
+hf:qlora,synthetic_cv_38,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in Python, SQL.",supported,,,,,supported
+hf:qlora,synthetic_cv_38,revision,"Add one bullet that shows where you actually used Docker, e.g. 'Used Docker to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+hf:qlora,synthetic_cv_38,revision,"Developed REST API endpoints for an internal tool (add a measurable result: scale, % improvement or time saved).",supported,,,,,supported
+hf:qlora,synthetic_cv_38,revision,Only if you genuinely have it: add ETL with a concrete example. Otherwise plan a short course or project on ETL and list it once completed.,supported,koşullu öneri,,,,supported
+hf:qlora,synthetic_cv_38,revision,Only if you genuinely have it: add Apache Airflow with a concrete example. Otherwise plan a short course or project on Apache Airflow and list it once completed,supported,koşullu öneri,,,,supported
+hf:qlora,synthetic_cv_05,matched_skill,Python,supported,,,,,supported
+hf:qlora,synthetic_cv_05,matched_skill,SQL,supported,,,,,supported
+hf:qlora,synthetic_cv_05,matched_skill,ETL,supported,,,,,supported
+hf:qlora,synthetic_cv_05,matched_skill,Airflow,supported,,,,,supported
+hf:qlora,synthetic_cv_05,matched_skill,AWS,supported,,,,,supported
+hf:qlora,synthetic_cv_05,matched_skill,Snowflake,supported,,,,,supported
+hf:qlora,synthetic_cv_05,missing_skill,Spark,supported,,,,,supported
+hf:qlora,synthetic_cv_05,missing_skill,Redshift,supported,,,,,supported
+hf:qlora,synthetic_cv_05,missing_skill,Kafka,supported,,,,,supported
+hf:qlora,synthetic_cv_05,missing_skill,Docker,supported,,,,,supported
+hf:qlora,synthetic_cv_05,missing_skill,Terraform,supported,,,,,supported
+hf:qlora,synthetic_cv_05,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in SQL, ETL, Airflow.",supported,,,,,supported
+hf:qlora,synthetic_cv_05,revision,"Add one bullet that shows where you actually used Python, e.g. 'Used Python to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+hf:qlora,synthetic_cv_05,revision,"Add one bullet that shows where you actually used AWS, e.g. 'Used AWS to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+hf:qlora,synthetic_cv_05,revision,"Built batch ETL pipelines that load sales data into a warehouse (add a measurable result: scale, % improvement or time saved).",supported,,,,,supported
+hf:qlora,synthetic_cv_05,revision,Only if you genuinely have it: add Spark with a concrete example. Otherwise plan a short course or project on Spark and list it once completed.,supported,koşullu öneri,,,,supported
+hf:qlora,synthetic_cv_05,revision,Only if you genuinely have it: add Redshift with a concrete example. Otherwise plan a short course or project on Redshift and list it once completed.,supported,koşullu öneri,,,,supported
+hf:qlora,synthetic_cv_08,matched_skill,Python,supported,,,,,supported
+hf:qlora,synthetic_cv_08,matched_skill,SQL,supported,,,,,supported
+hf:qlora,synthetic_cv_08,matched_skill,ETL,supported,,,,,supported
+hf:qlora,synthetic_cv_08,matched_skill,Airflow,supported,,,,,supported
+hf:qlora,synthetic_cv_08,matched_skill,Spark,supported,,,,,supported
+hf:qlora,synthetic_cv_08,matched_skill,AWS,supported,,,,,supported
+hf:qlora,synthetic_cv_08,matched_skill,Snowflake,supported,,,,,supported
+hf:qlora,synthetic_cv_08,matched_skill,Docker,supported,,,,,supported
+hf:qlora,synthetic_cv_08,matched_skill,Kafka,supported,,,,,supported
+hf:qlora,synthetic_cv_08,missing_skill,Data modeling,supported,,,,,supported
+hf:qlora,synthetic_cv_08,missing_skill,Redshift,supported,,,,,supported
+hf:qlora,synthetic_cv_08,missing_skill,Terraform,supported,,,,,supported
+hf:qlora,synthetic_cv_08,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in SQL, ETL, Airflow.",supported,,,,,supported
+hf:qlora,synthetic_cv_08,revision,"Add one bullet that shows where you actually used Python, e.g. 'Used Python to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+hf:qlora,synthetic_cv_08,revision,"Add one bullet that shows where you actually used Spark, e.g. 'Used Spark to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+hf:qlora,synthetic_cv_08,revision,"Built batch ETL pipelines that load sales data into a warehouse (add a measurable result: scale, % improvement or time saved).",supported,,,,,supported
+hf:qlora,synthetic_cv_08,revision,Only if you genuinely have it: add Data modeling with a concrete example. Otherwise plan a short course or project on Data modeling and list it once completed.,supported,koşullu öneri,,,,supported
+hf:qlora,synthetic_cv_30,matched_skill,scheduling,supported,,,,,supported
+hf:qlora,synthetic_cv_30,matched_skill,budgeting,supported,,,,,supported
+hf:qlora,synthetic_cv_30,matched_skill,stakeholder management,supported,,,,,supported
+hf:qlora,synthetic_cv_30,matched_skill,communication,supported,,,,,supported
+hf:qlora,synthetic_cv_30,matched_skill,agile,supported,,,,,supported
+hf:qlora,synthetic_cv_30,matched_skill,jira,supported,,,,,supported
+hf:qlora,synthetic_cv_30,matched_skill,risk assessment,supported,,,,,supported
+hf:qlora,synthetic_cv_30,matched_skill,presentation,supported,,,,,supported
+hf:qlora,synthetic_cv_30,missing_skill,PMP,supported,,,,,supported
+hf:qlora,synthetic_cv_30,revision,"Candidate targeting the IT Project Management Specialist role, with demonstrated work in scheduling, communication.",supported,,,,,supported
+hf:qlora,synthetic_cv_30,revision,"Add one bullet that shows where you actually used budgeting, e.g. 'Used budgeting to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+hf:qlora,synthetic_cv_30,revision,"Add one bullet that shows where you actually used stakeholder management, e.g. 'Used stakeholder management to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+hf:qlora,synthetic_cv_30,revision,"Prepared status presentations for client stakeholders (add a measurable result: scale, % improvement or time saved).",supported,,,,,supported
+hf:qlora,synthetic_cv_30,revision,Only if you genuinely have it: add PMP with a concrete example. Otherwise plan a short course or project on PMP and list it once completed.,supported,koşullu öneri,,,,supported
+hf:qlora,synthetic_cv_15,matched_skill,Python,supported,,,,,supported
+hf:qlora,synthetic_cv_15,matched_skill,SQL,supported,,,,,supported
+hf:qlora,synthetic_cv_15,missing_skill,ETL,supported,,,,,supported
+hf:qlora,synthetic_cv_15,missing_skill,Apache Airflow,supported,,,,,supported
+hf:qlora,synthetic_cv_15,missing_skill,Spark,supported,,,,,supported
+hf:qlora,synthetic_cv_15,missing_skill,AWS,supported,,,,,supported
+hf:qlora,synthetic_cv_15,missing_skill,Data modeling,supported,,,,,supported
+hf:qlora,synthetic_cv_15,missing_skill,Data warehousing,supported,,,,,supported
+hf:qlora,synthetic_cv_15,missing_skill,Snowflake,supported,,,,,supported
+hf:qlora,synthetic_cv_15,missing_skill,Redshift,supported,,,,,supported
+hf:qlora,synthetic_cv_15,missing_skill,Kafka,supported,,,,,supported
+hf:qlora,synthetic_cv_15,missing_skill,Docker,supported,,,,,supported
+hf:qlora,synthetic_cv_15,missing_skill,Terraform,supported,,,,,supported
+hf:qlora,synthetic_cv_15,revision,"Candidate targeting the Data Engineer (Cloud Analytics) role, with demonstrated work in Python, SQL.",supported,,,,,supported
+hf:qlora,synthetic_cv_15,revision,"Add one bullet that shows where you actually used Python, e.g. 'Used Python to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+hf:qlora,synthetic_cv_15,revision,"Add one bullet that shows where you actually used SQL, e.g. 'Used SQL to <task> resulting in <measurable outcome>'.",supported,,,,,supported
+hf:qlora,synthetic_cv_15,revision,"Cleaned and explored survey data for a research group (add a measurable result: scale, % improvement or time saved).",supported,,,,,supported
+hf:qlora,synthetic_cv_15,revision,Only if you genuinely have it: add ETL with a concrete example. Otherwise plan a short course or project on ETL and list it once completed.,supported,koşullu öneri,,,,supported
+hf:qlora,synthetic_cv_15,revision,Only if you genuinely have it: add Apache Airflow with a concrete example. Otherwise plan a short course or project on Apache Airflow and list it once completed,supported,koşullu öneri,,,,supported

@@ -5,11 +5,16 @@ chunk_id must really be in the retrieval output, otherwise it counts as a halluc
 The user's own posting is added to the context as one extra chunk ("user_posting"), so a
 claim about the posting can cite the posting itself.
 """
+import re
+
 from schemas import Citation, JobwiseReport
-from .skills import find_mention, sentence_with
+from .skills import extract_skills, find_mention, sentence_with
 
 POSTING_ID = "user_posting"
 POSTING_SOURCE = "Kullanıcının yapıştırdığı iş ilanı"
+CONDITIONAL = re.compile(r"only if|genuinely|if you have|yalnızca|gerçekten", re.IGNORECASE)
+HIGHLIGHT = re.compile(r"highlight|emphasi[sz]e|showcase|vurgula", re.IGNORECASE)
+NUMBER = re.compile(r"\d+(?:[.,]\d+)?\s*%|\b\d{2,}\b")
 
 
 def normalized(text):
@@ -63,6 +68,39 @@ def cite_chunk(chunk, max_words=40):
     return Citation(chunk_id=chunk["chunk_id"], source=chunk["source"], quote=quote[:300])
 
 
+def states(skill, text):
+    return find_mention(skill.casefold(), text) is not None or normalized(skill) in normalized(text)
+
+
+def content_problems(report: JobwiseReport, cv_text, job_text):
+    """Claims with a valid citation that would still mislead the candidate.
+
+    These are the error types found in the manual hallucination review: a gap the CV already covers,
+    a gap taken from another employer's posting, and advice to claim a skill or number the CV lacks.
+    """
+    problems = []
+    for index, claim in enumerate(report.missing_skills):
+        if find_mention(claim.skill.casefold(), cv_text) is not None:
+            problems.append(f"missing_skills[{index}]: {claim.skill!r} is already in the CV")
+        if not states(claim.skill, job_text):
+            problems.append(f"missing_skills[{index}]: {claim.skill!r} is not requested in the target posting")
+    known = f"{cv_text}\n{report.job_title}"
+    for index, claim in enumerate(report.revision_suggestions):
+        if CONDITIONAL.search(f"{claim.suggested_text} {claim.rationale}"):
+            continue
+        added = [skill for skill in extract_skills(claim.suggested_text) if find_mention(skill, known) is None]
+        added += [number for number in NUMBER.findall(claim.suggested_text) if number not in known]
+        if added:
+            problems.append(f"revision_suggestions[{index}]: suggested_text adds {', '.join(added)}, which the CV does not "
+                            "contain; use only CV facts or start the suggestion with 'Only if you genuinely have it'")
+    for sentence in re.split(r"(?<=[.!?])\s+", report.overall_summary):
+        if HIGHLIGHT.search(sentence) and not CONDITIONAL.search(sentence):
+            wrong = [claim.skill for claim in report.missing_skills if find_mention(claim.skill.casefold(), sentence)]
+            if wrong:
+                problems.append(f"overall_summary: tells the candidate to highlight missing skills: {', '.join(wrong)}")
+    return problems
+
+
 def verify_report(report: JobwiseReport, context, cv_text, job_text):
     """Return a list of human-readable problems; an empty list means the report is grounded."""
     problems = []
@@ -82,8 +120,4 @@ def verify_report(report: JobwiseReport, context, cv_text, job_text):
     for skill in report.matched_skills:
         if find_mention(skill.casefold(), cv_text) is None and normalized(skill) not in normalized(cv_text):
             problems.append(f"matched_skills: {skill!r} is not stated in the CV")
-    for index, claim in enumerate(report.missing_skills):
-        evidence = job_text + " " + " ".join(chunks[c.chunk_id]["text"] for c in claim.citations if c.chunk_id in chunks)
-        if find_mention(claim.skill.casefold(), evidence) is None and normalized(claim.skill) not in normalized(evidence):
-            problems.append(f"missing_skills[{index}]: {claim.skill!r} is not supported by the posting or its citations")
-    return problems
+    return problems + content_problems(report, cv_text, job_text)

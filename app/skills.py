@@ -67,6 +67,11 @@ CASE_SENSITIVE = {"r": r"(?<![\w+#/-])R(?![\w+#/-])", "go": r"(?<![\w-])Go(?![\w
                   "js": r"(?<![\w-])JS(?![\w-])", "elt": r"(?<![\w-])ELT(?![\w-])"}
 
 
+# ... or, in any case, as a separate item of a comma list ("Skills: java, r, go").
+LIST_TOKENS = {name: re.compile(r"(?:(?<=, )|(?<=,)|(?<=: ))" + name + r"(?=\s*(?:,|\.?\s*$))", re.IGNORECASE | re.MULTILINE)
+               for name in ("r", "go", "sap")}
+
+
 def _pattern(alias, allow_plural=False):
     # Concepts may appear in plural ("risk assessments"); tool names may not ("excels", "sparks").
     plural = r"(?:s|es)?" if allow_plural and alias[-1:].isalpha() else ""
@@ -95,6 +100,8 @@ def find_mention(skill, text):
         match = pattern.search(text)
         if match:
             return match
+    if skill in LIST_TOKENS:
+        return LIST_TOKENS[skill].search(text)
     return None
 
 
@@ -141,7 +148,7 @@ def job_requirements(job_text):
 
 
 UPPER = {"sql", "aws", "gcp", "etl", "nlp", "html", "css", "siem", "pmp", "cissp", "sap", "gdpr", "nosql", "r", "rest api"}
-SPECIAL = {"pytorch": "PyTorch", "tensorflow": "TensorFlow", "javascript": "JavaScript", "typescript": "TypeScript",
+SPECIAL = {"nosql": "NoSQL", "scrum master": "Scrum Master", "pytorch": "PyTorch", "tensorflow": "TensorFlow", "javascript": "JavaScript", "typescript": "TypeScript",
            "power bi": "Power BI", "bigquery": "BigQuery", "mongodb": "MongoDB", "mysql": "MySQL",
            "postgresql": "PostgreSQL", "pyspark": "PySpark", "mlflow": "MLflow", "fastapi": "FastAPI",
            "a/b testing": "A/B testing", "comptia security+": "CompTIA Security+", "iso 27001": "ISO 27001",

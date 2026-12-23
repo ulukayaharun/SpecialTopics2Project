@@ -1,0 +1,89 @@
+{
+  "hf:base": {
+    "reports": 3,
+    "matched_skill": {
+      "total": 16,
+      "supported": 16,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "missing_skill": {
+      "total": 11,
+      "supported": 11,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "revision": {
+      "total": 3,
+      "supported": 3,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "summary": {
+      "total": 0,
+      "supported": 0,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "claims": 30,
+    "unsupported_rate": 0.0
+  },
+  "rule_based_fallback (after hf:base)": {
+    "reports": 5,
+    "matched_skill": {
+      "total": 36,
+      "supported": 36,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "missing_skill": {
+      "total": 23,
+      "supported": 23,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "revision": {
+      "total": 24,
+      "supported": 24,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "summary": {
+      "total": 0,
+      "supported": 0,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "claims": 83,
+    "unsupported_rate": 0.0
+  },
+  "hf:qlora": {
+    "reports": 8,
+    "matched_skill": {
+      "total": 45,
+      "supported": 45,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "missing_skill": {
+      "total": 47,
+      "supported": 47,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "revision": {
+      "total": 43,
+      "supported": 43,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "summary": {
+      "total": 0,
+      "supported": 0,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "claims": 135,
+    "unsupported_rate": 0.0
+  }
+}

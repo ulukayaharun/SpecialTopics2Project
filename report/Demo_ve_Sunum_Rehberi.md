@@ -3,7 +3,7 @@
 ## Demo öncesi kontrol (5 dk)
 
 ```powershell
-.\.venv\Scripts\python -m pytest tests -q          # 10 passed görmelisin
+.\.venv\Scripts\python -m pytest tests -q          # 32 passed görmelisin
 .\.venv\Scripts\python -m streamlit run app/ui.py  # tarayıcıda http://localhost:8501
 ```
 
@@ -45,9 +45,11 @@ Her senaryoda gösterilecek sekmeler:
 | Model | Açık şemayla ayrıştırılabilir JSON (base / QLoRA) | 3/4 / 4/4 | `outputs/qlora-contract/comparison_public.json` |
 | Model | Şemaya uyan rapor (base / QLoRA) | 3/4 / 4/4 | aynı |
 | Model | İçerik desteği açık citation (base / QLoRA) | 5/9 / 5/11 | `outputs/qlora-contract/content_review.csv` |
-| Uygulama içi LLM (Colab T4) | Geçerli rapor, yedek (hf-base / hf-qlora) | 5/5, 0 / 5/5, 0 | Colab: `outputs/e2e/summary-hf-*.json` |
-| Uygulama içi LLM (Colab T4) | İlk çıktı şeması · ilk denemede tam doğrulama | 4/5 · 4/5 / 5/5 · 3/5 | Colab: `outputs/e2e/model_comparison.csv` |
-| Uygulama içi LLM (Colab T4) | Ortalama süre · rapor başına citation | 196 sn · 7,2 / 137 sn · 3,2 | aynı |
+| **QLoRA ana koşusu** (Colab T4, içerik kontrolleri açık) | Geçerli model raporu / yedek (hf-base · hf-qlora) | 3/8 / 5 · 8/8 / 0 | `outputs/e2e/summary-hf-*.json` |
+| **QLoRA ana koşusu** | İlk çıktıda desteklenen revizyon (hf-base · hf-qlora) | 2/10 · 47/47 | `outputs/review/hallucination_summary-main-first.json` |
+| Pilot LLM (Colab T4, eski doğrulama) | Geçerli rapor, yedek (hf-base / hf-qlora) | 5/5, 0 / 5/5, 0 | `outputs/e2e/pilot/` |
+| Pilot LLM (Colab T4, eski doğrulama) | İlk çıktı şeması · ilk denemede tam doğrulama | 4/5 · 4/5 / 5/5 · 3/5 | `outputs/e2e/pilot/` |
+| Pilot LLM (Colab T4, eski doğrulama) | Ortalama süre · rapor başına citation | 196 sn · 7,2 / 137 sn · 3,2 | aynı |
 | Ollama qwen2.5:7b (CPU) | Güvenlik senaryosu | geçerli rapor, 1 onarım, ~24 dk | `python -m app.graph … --generator ollama:qwen2.5:7b` |
 | Manuel inceleme | Desteksiz iddia (kural / qlora / Ollama / base) | %0 / %9,5 / %15,4 / %21,7 | `outputs/review/hallucination_summary.json` |
 | Eğitim verisi | Elle incelenen hedef | 44/320 (%13,8), olgusal hata yok | `outputs/hybrid-citation/target_quality_summary.json` |
@@ -55,7 +57,7 @@ Her senaryoda gösterilecek sekmeler:
 
 ## Sınırlılıklar (hoca sorarsa dürüstçe)
 
-- **QLoRA pilotu küçük:** 32 eğitim örneği, 8 adım, 4 test örneği. Şema uyumunda QLoRA önde ama içerik desteğinde (hedef ilan seçimi, CV'de olmayan beceri ekleme) sorunlar görüldü. Bu yüzden demo, LLM çıktısını doğrulayan ve gerekirse kural tabanlı yedeğe düşen koruma katmanıyla çalışıyor.
+- **QLoRA ölçümü küçük:** Ana koşu 230 sentetik örnek ve 8 senaryo. Hedefleri kural tabanlı üretici yazdığı için model onun biçimini öğrendi. İlk çıktıda, CV'de başka sözcüklerle geçen beceriyi 8 raporun 5'inde eksik saydı; onarım turu düzeltti. Pilotta (32 örnek, 8 adım) içerik daha zayıftı. Bu yüzden demo, LLM çıktısını doğrulayan ve gerekirse kural tabanlı yedeğe düşen koruma katmanıyla çalışıyor.
 - **Adapter ağırlıkları repoda yok** (`outputs/adapter/` .gitignore'da); Colab notebook'u yeniden üretir. `hf-qlora` üreticisi GPU ister. `ollama:qwen2.5:7b` yolu bu makinede (GPU'suz) gerçek modelle test edildi: güvenlik senaryosunda 1 onarım turundan sonra şemaya ve citation kontrolüne uyan rapor üretti, ama CPU'da ~24 dk sürdü ve tek revizyon önerisi CV'de olmayan Splunk'ı beceri listesine eklemeyi önerdi. Bu yüzden canlı demoda kural tabanlı üretici kullanılmalı.
 - **Corpus veri ağırlıklı:** 40 ilanın hepsi veri rolleri; güvenlik ve proje yönetimi senaryoları O*NET rehberleri ve kullanıcı ilanı üzerinden kaynaklanıyor. Veri Mühendisi için O*NET'te birebir meslek profili yok.
 - **Altın set:** 35 soru. İkinci etiketleme kör ama LLM (Claude) yardımıyla yapıldı; κ 0,53. Uyuşmazlıkların çoğu ilk etiketlerin tek bölümle sınırlı olmasından. Hibrit > BM25 sonucu her etiket setinde korunuyor; BGE'nin RRF'ye üstünlüğü etikete duyarlı. İnsan etiketçi onayı hâlâ önerilir.

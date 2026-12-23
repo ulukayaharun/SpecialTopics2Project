@@ -1,14 +1,15 @@
 """LangGraph nodes: parse -> skill extraction -> retrieval -> gap analysis -> generation -> validation."""
 import json
+import re
 import time
 
 from pydantic import ValidationError
 
 from schemas import JobwiseReport
 from .citation import build_context, verify_report
-from .generators import RuleBasedGenerator, extract_json
+from .generators import RuleBasedGenerator, extract_json, match_score, pretty
 from .parsers import parse_job, split_cv_sections
-from .skills import extract_skills, job_requirements
+from .skills import extract_skills, find_mention, job_requirements
 
 MAX_REPAIRS = 2
 
@@ -90,6 +91,18 @@ def make_generate(generator, name="revizyon_onerisi"):
     return generate
 
 
+def reconcile(report, state):
+    """The score and the matched list are facts the flow computes from the CV and the posting, not model opinions."""
+    requirements, matched = state["requirements"], state["matched_skills"]
+    score = match_score(requirements, matched)
+    listed = "\n".join(report["matched_skills"])
+    summary = re.sub(r"\b\d{1,3}/100", f"{score}/100", report["overall_summary"])
+    summary = re.sub(r"\b\d+ of \d+ skills", f"{len(matched)} of {len(requirements)} skills", summary)
+    return report | {"match_score": score, "overall_summary": summary,
+                     "matched_skills": report["matched_skills"] + [pretty(skill) for skill in matched
+                                                           if find_mention(skill, listed) is None]}
+
+
 @timed("sema_dogrulama")
 def validate(state):
     raw = state["raw_output"]
@@ -102,7 +115,7 @@ def validate(state):
     errors = verify_report(report, state["context"], state["cv_text"], state["job"]["text"])
     if errors:
         return {"report": None, "errors": errors, "_trace": {"valid": False, "errors": len(errors)}}
-    return {"report": report.model_dump(), "errors": [], "_trace": {"valid": True}}
+    return {"report": reconcile(report.model_dump(), state), "errors": [], "_trace": {"valid": True}}
 
 
 @timed("fallback")
