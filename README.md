@@ -61,7 +61,7 @@ Terminalden:
 ## Testler ve ölçümler
 
 ```powershell
-.\.venv\Scripts\python -m pytest tests -q                 # 32 test: parser, beceri, citation, içerik kontrolleri, repair/fallback, Ollama/HF yolları, arayüz
+.\.venv\Scripts\python -m pytest tests -q                 # 74 test: parser, beceri, citation, içerik kontrolleri, repair/fallback, Ollama/HF yolları, olumsuz ifadeler, bozuk dosyalar, arayüz
 .\.venv\Scripts\python -m app.gen_synthetic_cvs            # 40 sentetik CV + 3 demo senaryosu
 .\.venv\Scripts\python -m app.eval_e2e                     # uçtan uca başarı oranı, ortalama süre, retry sayısı
 .\.venv\Scripts\python -m app.eval_json base=base.jsonl qlora=qlora.jsonl   # JSON/şema/citation (aynı script)

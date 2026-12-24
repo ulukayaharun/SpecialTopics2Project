@@ -13,7 +13,7 @@ from pathlib import Path
 from schemas import JobwiseReport
 from .citation import POSTING_ID, POSTING_SOURCE, cite_chunk, cite_skill
 from .parsers import bullets, work_items
-from .skills import find_mention, pretty
+from .skills import PATTERNS, find_mention, is_negated, pretty
 
 SYSTEM = (
     "You are Jobwise. Compare the supplied CV with the posting. Return one JSON object "
@@ -37,6 +37,12 @@ def guide_chunks(context):
     guides = [chunk for chunk in context if chunk.get("doc_type") in ("career_guide", "sector_guide")
               and chunk.get("section") != "Preparation"]
     return sorted(guides, key=lambda chunk: chunk.get("section") != "Core occupational tasks")
+
+
+def says_absent(line):
+    """A line such as "No experience with Python yet" is not an achievement to quantify."""
+    return any(is_negated(line, match) for patterns in PATTERNS.values() for pattern in patterns
+               for match in pattern.finditer(line))
 
 
 class RuleBasedGenerator:
@@ -83,7 +89,8 @@ class RuleBasedGenerator:
                 "citations": [c.model_dump() for c in cite_skill(skill, context)],
             })
         experience = work_items(sections.get("experience", "")) + work_items(sections.get("projects", ""))
-        unquantified = next((line for line in experience if not re.search(r"\d", line) and len(line.split()) > 4), None)
+        unquantified = next((line for line in experience if not re.search(r"\d", line) and len(line.split()) > 4
+                             and not says_absent(line)), None)
         if unquantified:
             citation = cite_chunk(guides[0]) if guides else cite_skill(top_matched[0] if top_matched else "", context)[0]
             suggestions.append({
@@ -122,6 +129,9 @@ class RuleBasedGenerator:
         else:
             summary += "No skill gaps were detected. "
         summary += "Every gap and suggestion links to its source chunk."
+        if not requirements:
+            summary = ("No skill from the Jobwise vocabulary was detected in the posting, so the match score is not "
+                       "meaningful. Paste the full posting, including its requirements section.")
         return JobwiseReport.model_validate({
             "job_title": title, "match_score": score,
             "matched_skills": [pretty(skill) for skill in state["requirements_order"] if skill in matched],

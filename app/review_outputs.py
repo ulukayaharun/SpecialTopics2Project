@@ -22,7 +22,7 @@ from pathlib import Path
 from .citation import CONDITIONAL, HIGHLIGHT, NUMBER, POSTING_ID
 from .gen_synthetic_cvs import DEMO_JOBS
 from .generators import extract_json
-from .skills import extract_skills, find_mention
+from .skills import VOCABULARY, extract_skills, find_mention
 from .eval_e2e import DATA, SECTOR_JOB, read_jsonl
 
 OUT = Path("outputs/review")
@@ -32,6 +32,8 @@ def mentioned(skill, text):
     """find_mention, plus tokens of a comma-separated skill list ("Skills: java, r, go"), where short names are lowercase."""
     if find_mention(skill, text):
         return True
+    if re.search(r"(?<!\w)" + re.escape(skill) + r"(?!\w)", text, re.IGNORECASE) and skill not in ("r", "go", "sap") and skill in VOCABULARY:
+        return False  # written, but only in a negated form such as "no experience with Python"
     return re.search(r"(?:^|[,:]\s*)" + re.escape(skill) + r"(?=\s*(?:[,.;]|$))", text, re.IGNORECASE | re.MULTILINE) is not None
 
 

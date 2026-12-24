@@ -8,7 +8,7 @@ claim about the posting can cite the posting itself.
 import re
 
 from schemas import Citation, JobwiseReport
-from .skills import extract_skills, find_mention, sentence_with
+from .skills import extract_skills, find_mention, sentence_with, states_skill
 
 POSTING_ID = "user_posting"
 POSTING_SOURCE = "Kullanıcının yapıştırdığı iş ilanı"
@@ -68,10 +68,6 @@ def cite_chunk(chunk, max_words=40):
     return Citation(chunk_id=chunk["chunk_id"], source=chunk["source"], quote=quote[:300])
 
 
-def states(skill, text):
-    return find_mention(skill.casefold(), text) is not None or normalized(skill) in normalized(text)
-
-
 def content_problems(report: JobwiseReport, cv_text, job_text):
     """Claims with a valid citation that would still mislead the candidate.
 
@@ -82,7 +78,7 @@ def content_problems(report: JobwiseReport, cv_text, job_text):
     for index, claim in enumerate(report.missing_skills):
         if find_mention(claim.skill.casefold(), cv_text) is not None:
             problems.append(f"missing_skills[{index}]: {claim.skill!r} is already in the CV")
-        if not states(claim.skill, job_text):
+        if not states_skill(claim.skill, job_text):
             problems.append(f"missing_skills[{index}]: {claim.skill!r} is not requested in the target posting")
     known = f"{cv_text}\n{report.job_title}"
     for index, claim in enumerate(report.revision_suggestions):
@@ -118,6 +114,6 @@ def verify_report(report: JobwiseReport, context, cv_text, job_text):
                 if citation.quote and normalized(citation.quote) not in normalized(chunk["text"]):
                     problems.append(f"{where}: quote does not appear verbatim in the chunk")
     for skill in report.matched_skills:
-        if find_mention(skill.casefold(), cv_text) is None and normalized(skill) not in normalized(cv_text):
+        if not states_skill(skill, cv_text):
             problems.append(f"matched_skills: {skill!r} is not stated in the CV")
     return problems + content_problems(report, cv_text, job_text)

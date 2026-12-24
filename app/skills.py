@@ -62,7 +62,8 @@ VOCABULARY = {
 }
 
 # Short or ambiguous names only count in the written form below (case-sensitive).
-CASE_SENSITIVE = {"r": r"(?<![\w+#/-])R(?![\w+#/-])", "go": r"(?<![\w-])Go(?![\w-])",
+CASE_SENSITIVE = {"r": r"(?<![\w+#/-])R(?![\w+#/-])(?!\s?&\s?D\b)",
+                  "go": r"(?<![\w-])Go(?![\w-])(?!\s+(?:getters?|to market|live|ahead|above|beyond|through|the extra)\b)",
                   "sap": r"(?<![\w-])SAP(?![\w-])", "csm": r"(?<![\w-])CSM(?![\w-])",
                   "js": r"(?<![\w-])JS(?![\w-])", "elt": r"(?<![\w-])ELT(?![\w-])"}
 
@@ -94,15 +95,72 @@ def category_of(skill):
     return VOCABULARY.get(skill, ("technical", []))[0]
 
 
+# "No experience with X", "never used X": the text between the cue and X must be a plain list (see is_negated).
+NOT_BEFORE = re.compile(
+    r"(?:\b(?:no|without|lacks?|lacking|little|zero)\s+(?:[\w-]+\s+){0,3}?(?:experience|knowledge|exposure|background|training|familiarity|skills?)"
+    r"\s+(?:with|in|of|using|on)"
+    r"|\bnever\s+(?:used|worked\s+with|tried|learn(?:ed|t))"
+    r"|(?:\bnot|n['’]t)\s+(?:yet\s+)?(?:familiar\s+with|experienced\s+(?:in|with)|proficient\s+in|skilled\s+in|know|used?|worked\s+with"
+    r"|have\s+(?:any\s+)?(?:experience|knowledge)\s+(?:with|in|of)))\s+(?P<between>[^.;:!?\n]*)$", re.IGNORECASE)
+NO_DIRECTLY_BEFORE = re.compile(r"\bno\s+(?:prior\s+|previous\s+)?$", re.IGNORECASE)
+NOUN_AFTER = re.compile(r"\s+(?:experience|knowledge|background|skills?)\b", re.IGNORECASE)
+# "X is not required", "X deneyimim yok", "X bilmiyorum", "X şart değil".
+NOT_REQUIRED_AFTER = re.compile(
+    r"\s+(?:(?:experience|knowledge|skills?)\s+)?(?:(?:is|are)\s+not|(?:is|are)n['’]t|not)\s+(?:strictly\s+)?(?:required|needed|necessary|mandatory|essential)\b"
+    r"|\s+(?:\w+\s+){0,2}(?:gerekli|şart|zorunlu)\s+değil", re.IGNORECASE)
+NOT_KNOWN_AFTER = re.compile(
+    r"\s+(?:(?!ama\b|fakat\b|ancak\b)\w+\s+){0,3}?(?:deneyim|bilgi|tecrübe)\w*\s+(?:henüz\s+)?yok\b"
+    r"|\s+(?:(?!ama\b|fakat\b|ancak\b)\w+\s+){0,2}?bilmiyorum\b", re.IGNORECASE)
+CONNECTORS = re.compile(r",|\b(?:and|or|nor|ve|veya)\b", re.IGNORECASE)
+
+
+CONTRAST = re.compile(r"\b(?:but|however|although|though|yet|while|ama|fakat|ancak)\b", re.IGNORECASE)
+
+
+def is_skill_name(part):
+    part = part.strip()
+    return not part or any(pattern.fullmatch(part) for patterns in PATTERNS.values() for pattern in patterns)
+
+
+def is_negated(text, match):
+    """True when the words around a mention say the skill is absent or not required.
+
+    Deliberately narrow: only explicit wording in the same clause counts, so "no experience with Python,
+    strong SQL" negates Python but keeps SQL.
+    """
+    before, after = text[max(0, match.start() - 160):match.start()], text[match.end():match.end() + 120]
+    cue = NOT_BEFORE.search(before)
+    if cue:
+        first, *rest = CONNECTORS.split(cue["between"])
+        if (len(first.split()) <= 3 and not CONTRAST.search(cue["between"]) and (not rest or not rest[-1].strip())
+                and all(is_skill_name(part) for part in rest[:-1])):
+            return True
+    if NO_DIRECTLY_BEFORE.search(before) and NOUN_AFTER.match(after):
+        return True
+    if NOT_REQUIRED_AFTER.match(after):
+        # "Python is not required but a plus" is still a (preferred) wish of the employer.
+        return PREFERRED.search(re.split(r"[.;\n]", after)[0]) is None
+    return NOT_KNOWN_AFTER.match(after) is not None
+
+
 def find_mention(skill, text):
-    """Return the first regex match of a skill in text, or None."""
-    for pattern in PATTERNS.get(skill, [_pattern(re.escape(skill))]):
-        match = pattern.search(text)
-        if match:
-            return match
+    """Return the first regex match that states the skill (negated mentions are skipped), or None."""
+    patterns = list(PATTERNS.get(skill) or [_pattern(re.escape(skill))])
     if skill in LIST_TOKENS:
-        return LIST_TOKENS[skill].search(text)
+        patterns.append(LIST_TOKENS[skill])
+    for pattern in patterns:
+        for match in pattern.finditer(text):
+            if not is_negated(text, match):
+                return match
     return None
+
+
+def states_skill(skill, text):
+    """Whether a text states a skill. Names outside the vocabulary are compared literally."""
+    name = skill.casefold()
+    if find_mention(name, text) is not None:
+        return True
+    return name not in VOCABULARY and " ".join(name.split()) in " ".join(text.split()).casefold()
 
 
 def extract_skills(text):
@@ -127,6 +185,36 @@ def sentence_with(text, match):
     return text[start:end].strip().lstrip("-•*· ").strip()
 
 
+def is_heading(line):
+    line = line.strip()
+    if not line or len(line.split()) > 8 or re.match(r"[-•*·▪◦]", line):
+        return False
+    return line.endswith(":") or (line[-1] not in ".,;!?" and bool(REQUIRED.search(line) or PREFERRED.search(line)))
+
+
+def heading_context(preceding):
+    """Text that sets the importance of a mention: its paragraph so far, plus the heading above it.
+
+    Pasted postings often put blank lines between a heading and its bullets, or between the bullets.
+    """
+    blocks = re.split(r"\n[ \t]*\n", preceding)
+    context = blocks.pop()
+    first = context
+    while blocks and not is_heading(first.lstrip("\n").split("\n")[0]):
+        lines = [line for line in blocks.pop().split("\n") if line.strip()]
+        if not lines:
+            continue
+        if is_heading(lines[-1]):
+            return f"{lines[-1]}\n{context}"
+        bullets = [bool(re.match(r"\s*[-•*·▪◦]", line)) for line in lines]
+        if is_heading(lines[0]) and all(bullets[1:]):
+            return f"{lines[0]}\n{context}"
+        if not all(bullets):
+            break
+        first = lines[0]
+    return context
+
+
 def job_requirements(job_text):
     """Skills a posting asks for, with importance inferred from the wording around each mention."""
     requirements = []
@@ -134,8 +222,7 @@ def job_requirements(job_text):
         match = find_mention(skill, job_text)
         sentence = sentence_with(job_text, match)
         # A heading such as "Preferred:" on an earlier line also applies to the lines under it.
-        preceding = job_text[:match.start()]
-        heading = preceding[preceding.rfind("\n\n") + 1:] if "\n\n" in preceding else preceding
+        heading = heading_context(job_text[:match.start()])
         if PREFERRED.search(sentence) or (PREFERRED.search(heading) and not REQUIRED.search(sentence)):
             importance = "nice_to_have"
         elif REQUIRED.search(sentence) or REQUIRED.search(heading):

@@ -3,7 +3,7 @@
 ## Demo öncesi kontrol (5 dk)
 
 ```powershell
-.\.venv\Scripts\python -m pytest tests -q          # 32 passed görmelisin
+.\.venv\Scripts\python -m pytest tests -q          # 74 passed görmelisin
 .\.venv\Scripts\python -m streamlit run app/ui.py  # tarayıcıda http://localhost:8501
 # .venv yoksa (paketler .jobwise-deps içindeyse):
 # $env:PYTHONPATH = ".jobwise-deps"; py -3.12 -m streamlit run app/ui.py --global.developmentMode false
@@ -42,7 +42,7 @@ Her senaryoda gösterilecek sekmeler:
 | --- | --- | --- | --- |
 | Retrieval | Recall@5 / MRR (Hibrit RRF + BGE) | 0,833 / 0,656 | `outputs/retrieval_metrics-medium.csv` |
 | Uçtan uca | Başarı oranı (şema + citation doğrulaması) | 15/15 | `outputs/e2e/summary-rule.json` |
-| Uçtan uca | Ortalama süre / retry | 1,55 sn (önbellekli) / 0 | aynı |
+| Uçtan uca | Ortalama süre / retry | 3,13 sn / 0 | aynı |
 | Citation | Bağlamda bulunan citation | 244/244 | `python -m app.eval_json rule=outputs/e2e/runs-rule.jsonl` |
 | Model | Açık şemayla ayrıştırılabilir JSON (base / QLoRA) | 3/4 / 4/4 | `outputs/qlora-contract/comparison_public.json` |
 | Model | Şemaya uyan rapor (base / QLoRA) | 3/4 / 4/4 | aynı |

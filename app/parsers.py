@@ -21,6 +21,7 @@ def clean(text):
     text = unicodedata.normalize("NFKC", text).replace("\r\n", "\n").replace("\r", "\n")
     text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", " ", text)
     text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r" +\n", "\n", text)  # lines that only hold spaces count as blank lines
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
@@ -32,12 +33,25 @@ def read_document(source, filename=None):
     else:
         data = source
     suffix = Path(filename or "cv.txt").suffix.lower()
+    try:
+        text = clean(_extract_text(data, suffix))
+    except (ValueError, ImportError):
+        raise
+    except Exception as failure:  # pypdf and python-docx raise many unrelated types for damaged files
+        raise ValueError(f"The {suffix[1:].upper()} file could not be read; it may be damaged, password-protected "
+                         f"or saved with the wrong extension ({type(failure).__name__})") from failure
+    if not text:
+        raise ValueError("No text could be extracted from the document (scanned PDFs need OCR)")
+    return text
+
+
+def _extract_text(data, suffix):
     if suffix == ".pdf":
         from pypdf import PdfReader
 
         reader = PdfReader(io.BytesIO(data))
-        text = "\n".join(page.extract_text() or "" for page in reader.pages)
-    elif suffix == ".docx":
+        return "\n".join(page.extract_text() or "" for page in reader.pages)
+    if suffix == ".docx":
         from docx import Document
 
         document = Document(io.BytesIO(data))
@@ -45,15 +59,12 @@ def read_document(source, filename=None):
         for table in document.tables:
             for row in table.rows:
                 lines.append(" | ".join(cell.text for cell in row.cells))
-        text = "\n".join(lines)
-    elif suffix in (".txt", ".md", ""):
-        text = data.decode("utf-8", errors="replace")
-    else:
-        raise ValueError(f"Unsupported CV format: {suffix} (use PDF, DOCX or TXT)")
-    text = clean(text)
-    if not text:
-        raise ValueError("No text could be extracted from the document (scanned PDFs need OCR)")
-    return text
+        return "\n".join(lines)
+    if suffix in (".txt", ".md", ""):
+        if data.startswith((b"%PDF-", b"PK\x03\x04")):
+            raise ValueError("This is a PDF or DOCX file saved with a text extension; rename it and upload it again")
+        return data.decode("utf-8", errors="replace")
+    raise ValueError(f"Unsupported CV format: {suffix} (use PDF, DOCX or TXT)")
 
 
 def split_cv_sections(text):

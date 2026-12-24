@@ -123,11 +123,15 @@ if state:
         st.stop()
     st.divider()
     top = st.columns([1, 1, 1, 1])
-    top[0].metric("Uyum skoru", f"{report['match_score']}/100")
+    scored = bool(state.get("requirements"))
+    top[0].metric("Uyum skoru", f"{report['match_score']}/100" if scored else "—")
     top[1].metric("Eşleşen beceri", len(report["matched_skills"]))
     top[2].metric("Eksik beceri", len(report["missing_skills"]))
     top[3].metric("Süre", f"{state['seconds']} sn", f"{state['retries']} onarım", delta_color="off")
-    st.progress(report["match_score"] / 100)
+    if scored:
+        st.progress(report["match_score"] / 100)
+    else:
+        st.warning("İlanda tanınan bir beceri bulunamadı; uyum skoru hesaplanamadı. İlanın gereksinimler bölümünü de yapıştır.")
     st.markdown(f"### {report['job_title']}")
     st.info(report["overall_summary"])
     if state.get("generator_error"):
