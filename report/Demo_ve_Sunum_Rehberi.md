@@ -5,6 +5,8 @@
 ```powershell
 .\.venv\Scripts\python -m pytest tests -q          # 32 passed görmelisin
 .\.venv\Scripts\python -m streamlit run app/ui.py  # tarayıcıda http://localhost:8501
+# .venv yoksa (paketler .jobwise-deps içindeyse):
+# $env:PYTHONPATH = ".jobwise-deps"; py -3.12 -m streamlit run app/ui.py --global.developmentMode false
 ```
 
 İlk analizde retrieval modelleri belleğe yüklendiği için ~10 sn sürer; sunumdan önce bir senaryoyu bir kez çalıştırıp "ısıt". İnternet gerekmez (modeller `.jobwise-cache/` içinde). Kural tabanlı üretici seçili kalsın: GPU veya Ollama gerektirmez.
@@ -47,6 +49,7 @@ Her senaryoda gösterilecek sekmeler:
 | Model | İçerik desteği açık citation (base / QLoRA) | 5/9 / 5/11 | `outputs/qlora-contract/content_review.csv` |
 | **QLoRA ana koşusu** (Colab T4, içerik kontrolleri açık) | Geçerli model raporu / yedek (hf-base · hf-qlora) | 3/8 / 5 · 8/8 / 0 | `outputs/e2e/summary-hf-*.json` |
 | **QLoRA ana koşusu** | İlk çıktıda desteklenen revizyon (hf-base · hf-qlora) | 2/10 · 47/47 | `outputs/review/hallucination_summary-main-first.json` |
+| **QLoRA ana koşusu** | Kabul edilen raporlarda desteksiz iddia, elle okuma (hf-base · hf-qlora) | 1/30 · 3/135 | `outputs/review/manual_verdicts-main.csv` |
 | Pilot LLM (Colab T4, eski doğrulama) | Geçerli rapor, yedek (hf-base / hf-qlora) | 5/5, 0 / 5/5, 0 | `outputs/e2e/pilot/` |
 | Pilot LLM (Colab T4, eski doğrulama) | İlk çıktı şeması · ilk denemede tam doğrulama | 4/5 · 4/5 / 5/5 · 3/5 | `outputs/e2e/pilot/` |
 | Pilot LLM (Colab T4, eski doğrulama) | Ortalama süre · rapor başına citation | 196 sn · 7,2 / 137 sn · 3,2 | aynı |
@@ -62,7 +65,7 @@ Her senaryoda gösterilecek sekmeler:
 - **Corpus veri ağırlıklı:** 40 ilanın hepsi veri rolleri; güvenlik ve proje yönetimi senaryoları O*NET rehberleri ve kullanıcı ilanı üzerinden kaynaklanıyor. Veri Mühendisi için O*NET'te birebir meslek profili yok.
 - **Altın set:** 35 soru. İkinci etiketleme kör ama LLM (Claude) yardımıyla yapıldı; κ 0,53. Uyuşmazlıkların çoğu ilk etiketlerin tek bölümle sınırlı olmasından. Hibrit > BM25 sonucu her etiket setinde korunuyor; BGE'nin RRF'ye üstünlüğü etikete duyarlı. İnsan etiketçi onayı hâlâ önerilir.
 - **Manuel inceleme:** 26 rapor / 359 iddia; LLM raporlarının hepsi elle okundu. En sık LLM hatası eksik beceriyi koşulsuz beceri listesine eklemek. İnceleme kural tabanlı sözlükte bir hata da buldu (star-schema → data modeling), düzeltildi.
-- **Beceri çıkarımı sözlük tabanlı** (`app/skills.py`, ~130 beceri + Türkçe eşanlamlılar): sözlükte olmayan beceriyi görmez; uyum skoru ağırlıklı kapsama oranıdır (kritik 3, önemli 2, artı 1).
+- **Beceri çıkarımı sözlük tabanlı** (`app/skills.py`, ~130 beceri + Türkçe eşanlamlılar): sözlükte olmayan beceriyi görmez (ör. proje yönetimi demosunda CV'deki "sprint reviews" Agile sayılmaz, Agile eksik görünür); uyum skoru ağırlıklı kapsama oranıdır (kritik 3, önemli 2, artı 1).
 - **Etik / gizlilik:** Tüm CV'ler sentetik ("Synthetic Candidate NN"); gerçek kişisel veri yok. Sistem deneyim uydurmaz; öneriler kaynaksız sunulmaz.
 
 ## Olası sorular

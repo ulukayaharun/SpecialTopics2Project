@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "jobwise-ui",
+      "runtimeExecutable": "py",
+      "runtimeArgs": ["-3.12", "-m", "streamlit", "run", "app/ui.py", "--server.port", "8501", "--server.headless", "true", "--global.developmentMode", "false"],
+      "port": 8501,
+      "env": {"PYTHONPATH": ".jobwise-deps", "PYTHONIOENCODING": "utf-8"}
+    }
+  ]
+}

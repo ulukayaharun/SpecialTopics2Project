@@ -72,7 +72,7 @@ Terminalden:
 .\.venv\Scripts\python -m retrieval.agreement                  # altın set: iki etiketçi uyumu (Cohen's kappa) ve metrikler
 ```
 
-Son uçtan uca koşu (kural tabanlı üretici, hibrit retrieval, 3 demo + 12 sentetik CV): 15/15 başarı, 0 retry, 244 citation'ın tamamı bağlamda. İçerik kontrolleri açıkken Colab T4'te hf-qlora 8/8, hf-base 3/8 kendi geçerli raporunu üretti; base'in kalan 5 senaryosu kaynaklı yedek rapora düştü. [Özet](outputs/e2e/) · [Demo ve sunum rehberi](report/Demo_ve_Sunum_Rehberi.md) · [Proje raporu](report/Jobwise_Proje_Raporu.pdf)
+Son uçtan uca koşu (kural tabanlı üretici, hibrit retrieval, 3 demo + 12 sentetik CV): 15/15 başarı, 0 retry, 244 citation'ın tamamı bağlamda. İçerik kontrolleri açıkken Colab T4'te hf-qlora 8/8, hf-base 3/8 kendi geçerli raporunu üretti; base'in kalan 5 senaryosu kaynaklı yedek rapora düştü. [Özet](outputs/e2e/) · [Demo ve sunum rehberi](report/Demo_ve_Sunum_Rehberi.md) · [Proje raporu](report/Jobwise_Proje_Raporu.pdf) · [İngilizce sunum](report/Jobwise_Presentation_EN.pptx) · [Konuşma planı](report/Jobwise_Konusma_Plani.pdf)
 
 ### Değerlendirme sonuçları
 
@@ -85,7 +85,7 @@ Son uçtan uca koşu (kural tabanlı üretici, hibrit retrieval, 3 demo + 12 sen
 | Altın set ikinci etiketleme (kör, LLM yardımlı) | Uyum %84,9 · Cohen's κ 0,53; hibrit > BM25 her etiket setinde | `outputs/gold_agreement.json`, `outputs/retrieval_metrics-by_annotator.csv` |
 | Pilot, base vs QLoRA (5'er koşu, eski doğrulama) | İlk çıktı şeması 4/5 vs 5/5; tam doğrulama 4/5 vs 3/5 | `outputs/e2e/pilot/` |
 
-Manuel kararlar `outputs/review/manual_verdicts.csv` dosyasındadır ve Claude yardımıyla verilmiştir; ekip son onayı vermelidir. Ana koşunun iddia etiketleri otomatiktir ve henüz elle onaylanmamıştır. Eğitim hedeflerini kural tabanlı üretici yazdığı için QLoRA onun biçimini öğrenir; 8 senaryo genelleme için küçüktür.
+Manuel kararlar `outputs/review/manual_verdicts.csv` dosyasındadır ve Claude yardımıyla verilmiştir; ekip son onayı vermelidir. Ana koşuda kabul edilen 11 model raporu da aynı şekilde okundu (`outputs/review/manual_verdicts-main.csv`): QLoRA'da 135 iddianın 3'ü, base'de 30 iddianın 1'i desteksiz. Eğitim hedeflerini kural tabanlı üretici yazdığı için QLoRA onun biçimini öğrenir; 8 senaryo genelleme için küçüktür.
 
 **Adapter ağırlıkları:** repoda yok (≈160 MB). `training/Jobwise_QLoRA_Main.ipynb` yeniden üretir; paylaşılan kopya bağlantısı: _(Drive/HF bağlantısı eklenecek)_.
 
