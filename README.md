@@ -72,7 +72,7 @@ Terminalden:
 .\.venv\Scripts\python -m retrieval.agreement                  # altın set: iki etiketçi uyumu (Cohen's kappa) ve metrikler
 ```
 
-Son uçtan uca koşu (kural tabanlı üretici, hibrit retrieval, 3 demo + 12 sentetik CV): 15/15 başarı, 0 retry, 244 citation'ın tamamı bağlamda. İçerik kontrolleri açıkken Colab T4'te hf-qlora 8/8, hf-base 3/8 kendi geçerli raporunu üretti; base'in kalan 5 senaryosu kaynaklı yedek rapora düştü. [Özet](outputs/e2e/) · [Demo ve sunum rehberi](report/Demo_ve_Sunum_Rehberi.md) · [Proje raporu](report/Jobwise_Proje_Raporu.pdf) · [İngilizce sunum](report/Jobwise_Presentation_EN.pptx) · [Konuşma planı](report/Jobwise_Konusma_Plani.pdf)
+Son uçtan uca koşu (kural tabanlı üretici, hibrit retrieval, 3 demo + 12 sentetik CV): 15/15 başarı, 0 retry, 244 citation'ın tamamı bağlamda. İçerik kontrolleri açıkken Colab T4'te hf-qlora 8/8, hf-base 3/8 kendi geçerli raporunu üretti; base'in kalan 5 senaryosu kaynaklı yedek rapora düştü. [Özet](outputs/e2e/) · [Final raporu (İngilizce)](report/Jobwise_Final_Report_EN.pdf) · [Proje raporu](report/Jobwise_Proje_Raporu.pdf) · [İngilizce sunum](report/Jobwise_Presentation_EN.pptx)
 
 ### Değerlendirme sonuçları
 
